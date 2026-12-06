@@ -31,7 +31,7 @@ window.BAKERY_CATALOG = {
   ratings: [
     { platform: "Google", score: "4.7 ★ (472)" },
     { platform: "Zomato", score: "4.6 ★ (3,992)" },
-    { platform: "Swiggy", score: "4.6 ★ (2.8K+)" },
+    { platform: "Swiggy", score: "4.6 ★ (2,800+)" },
     { platform: "JustDial", score: "4.5 ★ (1,472)" }
   ],
 
