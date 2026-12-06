@@ -553,17 +553,17 @@
         );
       }
       if (bakery.websiteUrl) {
-        addrItems.push(`<li>Live Catalog Site: <a href="${bakery.websiteUrl}">${bakery.websiteUrl}</a></li>`);
+        addrItems.push(`<li>Live Catalog Site: <a href="${bakery.websiteUrl}">Anu's Cake Creation Website</a></li>`);
       }
       document.getElementById("pdf-addresses").innerHTML = addrItems.join("");
 
       const notes = [
         bakery.advanceOrderNotice,
         bakery.pickupDeliveryNote,
-        bakery.zomatoUrl ? `Order on Zomato: <a href="${bakery.zomatoUrl}">${bakery.zomatoUrl}</a>` : "",
-        bakery.swiggyUrl ? `Order on Swiggy: <a href="${bakery.swiggyUrl}">${bakery.swiggyUrl}</a>` : "",
-        bakery.instagramUrl ? `Instagram: <a href="${bakery.instagramUrl}">${bakery.instagramHandle || bakery.instagramUrl}</a>` : "",
-        bakery.googleUrl ? `Google Reviews: <a href="${bakery.googleUrl}">${bakery.googleUrl}</a>` : ""
+        bakery.zomatoUrl ? `Order Online: <a href="${bakery.zomatoUrl}">Order on Zomato (4.6 ★)</a>` : "",
+        bakery.swiggyUrl ? `Order Online: <a href="${bakery.swiggyUrl}">Order on Swiggy (4.6 ★)</a>` : "",
+        bakery.instagramUrl ? `Instagram: <a href="${bakery.instagramUrl}">${bakery.instagramHandle || "@anuscakecreations"}</a>` : "",
+        bakery.googleUrl ? `Reviews &amp; Directions: <a href="${bakery.googleUrl}">View on Google (4.7 ★)</a>` : ""
       ].filter(Boolean);
       document.getElementById("pdf-notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
     })();
