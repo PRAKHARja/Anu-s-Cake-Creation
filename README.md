@@ -1,4 +1,4 @@
-# Anu's Cake and Creation — Cake Catalog & Website
+# Anu's Cake Creation — Cake Catalog & Website
 
 A static cake catalog website and matching printable A4 PDF catalog, ready for GitHub Pages.
 

@@ -7,14 +7,14 @@
  */
 window.BAKERY_CATALOG = {
   bakery: {
-    name: "Anu's Cake and Creation",
+    name: "Anu's Cake Creation",
     tagline: "Handcrafted Custom Cakes Made to Order",
     logo: "", // e.g. "images/brand/logo.png"
     currency: "₹",
     egglessBadge: "100% Eggless Options Available",
     whatsappNumber: "", // Add digits with country code later, e.g. "919876543210"
     phoneDisplay: "Demo — Contact Coming Soon",
-    instagramHandle: "@anuscakeandcreation (Demo)",
+    instagramHandle: "@anuscakecreation (Demo)",
     instagramUrl: "",
     city: "Location Coming Soon",
     advanceOrderNotice: "Please place custom cake orders at least 24–48 hours in advance.",
