@@ -312,6 +312,29 @@
       font-weight: 600;
     }
 
+    .sheet a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .pdf-card-foot {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2mm;
+      flex-wrap: wrap;
+    }
+
+    .pdf-order-link {
+      font-size: 7.6pt;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+
     .pdf-footer-box {
       margin-top: 6mm;
       padding: 3.8mm 4.2mm;
@@ -394,7 +417,7 @@
 
     <section class="pdf-footer-box">
       <div>
-        <h4>Kota Outlets &amp; Contact</h4>
+        <h4>Kota Outlet &amp; Contact</h4>
         <ul id="pdf-addresses"></ul>
       </div>
       <div>
@@ -404,12 +427,14 @@
     </section>
   </main>
 
-  <script src="data/catalog.js?v=4"></script>
+  <script src="data/catalog.js?v=5"></script>
   <script>
     (function () {
       const data = window.BAKERY_CATALOG;
       if (!data) return;
       const { bakery, ratings, highlights, menuRates, cakes } = data;
+      const waDigits = (bakery.whatsappNumber || "").replace(/\D/g, "");
+      const waBase = waDigits ? "https://wa.me/" + waDigits : "";
 
       document.title = bakery.name + " — Cake Price Catalog";
       document.getElementById("pdf-name").textContent = bakery.name;
@@ -420,13 +445,39 @@
 
       const contactLines = [];
       if (bakery.owner) contactLines.push("<strong>For Orders: " + bakery.owner + "</strong>");
-      if (bakery.phoneDisplay) contactLines.push("WhatsApp: " + bakery.phoneDisplay);
-      if (bakery.secondaryPhoneDisplay) contactLines.push("Alt: " + bakery.secondaryPhoneDisplay);
-      if (bakery.instagramHandle) contactLines.push("Instagram: " + bakery.instagramHandle);
+      if (bakery.phoneDisplay) {
+        contactLines.push(
+          waBase
+            ? `WhatsApp: <a href="${waBase}">${bakery.phoneDisplay}</a>`
+            : `WhatsApp: ${bakery.phoneDisplay}`
+        );
+      }
+      if (bakery.secondaryPhoneDisplay) {
+        contactLines.push(
+          `Alt: <a href="tel:${bakery.secondaryPhoneDisplay.replace(/\s+/g, "")}">${bakery.secondaryPhoneDisplay}</a>`
+        );
+      }
+      if (bakery.instagramUrl) {
+        contactLines.push(`Instagram: <a href="${bakery.instagramUrl}">${bakery.instagramHandle || bakery.instagramUrl}</a>`);
+      }
+      const orderLinks = [];
+      if (bakery.zomatoUrl) orderLinks.push(`<a href="${bakery.zomatoUrl}">Zomato</a>`);
+      if (bakery.swiggyUrl) orderLinks.push(`<a href="${bakery.swiggyUrl}">Swiggy</a>`);
+      if (orderLinks.length) contactLines.push("Order Online: " + orderLinks.join(" • "));
       document.getElementById("pdf-contact").innerHTML = contactLines.join("<br />");
 
+      const platformUrls = {
+        Google: bakery.googleUrl,
+        Swiggy: bakery.swiggyUrl,
+        Zomato: bakery.zomatoUrl
+      };
       document.getElementById("pdf-trust-bar").innerHTML = (ratings || [])
-        .map((r) => `<span class="trust-pill">${r.platform}: <strong>${r.score}</strong></span>`)
+        .map((r) => {
+          const url = platformUrls[r.platform];
+          return url
+            ? `<a class="trust-pill" href="${url}">${r.platform}: <strong>${r.score}</strong></a>`
+            : `<span class="trust-pill">${r.platform}: <strong>${r.score}</strong></span>`;
+        })
         .join("") + `<span class="trust-pill"><strong>100% Eggless</strong> • Hygienic Jain Kitchen</span>`;
 
       document.getElementById("pdf-highlights").innerHTML = (highlights || [])
@@ -463,6 +514,10 @@
                   .join("")
               : `<span class="pdf-price-pill custom">${cake.customPriceLabel || "Rate according to flavour & size"}</span>`;
 
+            const waLink = waBase
+              ? `${waBase}?text=${encodeURIComponent(`Hi ${bakery.name}! I'd like to order "${cake.name}" (Code: ${cake.id}).`)}`
+              : "";
+
             card.innerHTML = `
               <div class="pdf-photo">
                 <img src="${cake.image}" alt="${cake.name}" />
@@ -472,7 +527,10 @@
                 <span class="pdf-code">${cake.id}</span>
                 <h3>${cake.name}</h3>
                 ${cake.description ? `<p class="pdf-desc">${cake.description}</p>` : ""}
-                <div class="pdf-prices">${priceHtml}</div>
+                <div class="pdf-card-foot">
+                  <div class="pdf-prices">${priceHtml}</div>
+                  ${waLink ? `<a class="pdf-order-link" href="${waLink}">Order on WhatsApp →</a>` : ""}
+                </div>
               </div>
             `;
             grid.appendChild(card);
@@ -481,16 +539,31 @@
         bodyEl.appendChild(grid);
       });
 
-      document.getElementById("pdf-addresses").innerHTML = (bakery.addresses || [])
-        .map((a) => `<li>${a}</li>`)
-        .join("");
+      const addrItems = (bakery.addresses || []).map((a) => `<li>${a}</li>`);
+      if (bakery.phoneDisplay) {
+        addrItems.push(
+          waBase
+            ? `<li>WhatsApp Orders: <a href="${waBase}">${bakery.phoneDisplay}</a></li>`
+            : `<li>WhatsApp Orders: ${bakery.phoneDisplay}</li>`
+        );
+      }
+      if (bakery.secondaryPhoneDisplay) {
+        addrItems.push(
+          `<li>Call: <a href="tel:${bakery.secondaryPhoneDisplay.replace(/\s+/g, "")}">${bakery.secondaryPhoneDisplay}</a></li>`
+        );
+      }
+      if (bakery.websiteUrl) {
+        addrItems.push(`<li>Live Catalog Site: <a href="${bakery.websiteUrl}">${bakery.websiteUrl}</a></li>`);
+      }
+      document.getElementById("pdf-addresses").innerHTML = addrItems.join("");
 
       const notes = [
         bakery.advanceOrderNotice,
         bakery.pickupDeliveryNote,
-        bakery.zomatoUrl ? "Order on Zomato: " + bakery.zomatoUrl : "",
-        bakery.instagramUrl ? "Instagram: " + bakery.instagramUrl : "",
-        bakery.googleUrl ? "Google Reviews: " + bakery.googleUrl : ""
+        bakery.zomatoUrl ? `Order on Zomato: <a href="${bakery.zomatoUrl}">${bakery.zomatoUrl}</a>` : "",
+        bakery.swiggyUrl ? `Order on Swiggy: <a href="${bakery.swiggyUrl}">${bakery.swiggyUrl}</a>` : "",
+        bakery.instagramUrl ? `Instagram: <a href="${bakery.instagramUrl}">${bakery.instagramHandle || bakery.instagramUrl}</a>` : "",
+        bakery.googleUrl ? `Google Reviews: <a href="${bakery.googleUrl}">${bakery.googleUrl}</a>` : ""
       ].filter(Boolean);
       document.getElementById("pdf-notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
     })();

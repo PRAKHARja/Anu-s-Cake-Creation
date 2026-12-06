@@ -218,6 +218,15 @@ code {
   background: #c82330;
 }
 
+.btn-swiggy {
+  background: #fc8019;
+  color: #fff;
+}
+
+.btn-swiggy:hover {
+  background: #e36d0a;
+}
+
 /* Hero */
 .hero {
   padding: 3rem 0 2.75rem;

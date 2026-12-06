@@ -112,6 +112,14 @@
       }
     });
 
+    const swiggyUrl = bakery.swiggyUrl || "";
+    ["hero-swiggy-btn", "footer-swiggy-btn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && swiggyUrl) {
+        el.href = swiggyUrl;
+      }
+    });
+
     const generalWa = buildWhatsAppUrl(null);
     ["hero-wa-btn", "footer-wa-btn"].forEach((id) => {
       const el = document.getElementById(id);
@@ -176,6 +184,11 @@
     if (bakery.zomatoUrl) {
       chips.push(
         `<a class="contact-chip" href="${bakery.zomatoUrl}" target="_blank" rel="noopener noreferrer">Order on Zomato (4.3 ★)</a>`
+      );
+    }
+    if (bakery.swiggyUrl) {
+      chips.push(
+        `<a class="contact-chip" href="${bakery.swiggyUrl}" target="_blank" rel="noopener noreferrer">Order on Swiggy (4.4 ★)</a>`
       );
     }
     if (bakery.googleUrl) {

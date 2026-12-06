@@ -16,15 +16,15 @@ window.BAKERY_CATALOG = {
     instagramHandle: "@anuscakecreations",
     instagramUrl: "https://www.instagram.com/anuscakecreations/",
     zomatoUrl: "https://zomato.onelink.me/xqzv/lkgwc6fb",
+    swiggyUrl: "https://www.swiggy.com/menu/155140?source=sharing",
     googleUrl: "https://g.co/kgs/sztr6t",
+    websiteUrl: "https://prakharja.github.io/Anu-s-Cake-Creation/",
     city: "Kota, Rajasthan",
     addresses: [
-      "Shop No. 21, Rajeev Gandhi Nagar, Near Allen Safalya, Kota",
-      "Nai Dhanmandi, Kota",
-      "Flat No. 804, Shakun Marvel Apartment, Kota, Rajasthan 324007"
+      "Shop No. 21, Rajeev Gandhi Nagar, Near Allen Safalya, Kota"
     ],
     advanceOrderNotice: "100% freshly baked to order (never frozen). Please pre-order custom & designer cakes in advance.",
-    pickupDeliveryNote: "Available across Kota — pickup from our outlets or local delivery. Pre-order bouquets also available.",
+    pickupDeliveryNote: "Available across Kota — pickup from our outlet or local delivery. Pre-order bouquets also available.",
     pdfFile: "Anus-Cake-Creation-Catalog.pdf"
   },
 
