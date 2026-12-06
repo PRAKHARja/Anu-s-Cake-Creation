@@ -58,7 +58,15 @@ window.BAKERY_CATALOG = {
     { name: "Cassata", weight: "1 Pound (500 g)", price: 500 },
     { name: "Rasmalai (King of Cakes)", weight: "500 g", price: 500 },
     { name: "Fondant Cake", weight: "1 Pound (400–500 g)", price: 500 },
-    { name: "Choco Walnut Cake", weight: "1 Pound (400–500 g)", price: 600 }
+    { name: "Choco Walnut Cake", weight: "1 Pound (400–500 g)", price: 600 },
+    { name: "KitKat Chocolate Cake", weight: "1 Pound (500 g)", price: 500 },
+    { name: "KitKat Ferrero Overload", weight: "500 g", price: 700 },
+    { name: "Brownie", weight: "Per Piece", price: 50 },
+    { name: "Brownie Dry Fruit", weight: "Per Piece", price: 70 },
+    { name: "Chocolava", weight: "Per Piece", price: 50 },
+    { name: "Piñata Cakes", weight: "1 Pound / Combo + Hammer", priceLabel: "₹500 – ₹850" },
+    { name: "Designer & Theme Cakes", weight: "Custom Weight & Flavour", priceLabel: "Custom Rate" },
+    { name: "Pre-Order Bouquets & Gifts", weight: "Roses, Chocolates & Teddy", priceLabel: "On Pre-Order" }
   ],
 
   flavors: [
@@ -66,7 +74,8 @@ window.BAKERY_CATALOG = {
     { name: "Chocolate Truffle & KitKat", note: "Rich dark ganache, KitKat, Ferrero Rocher & Crispello options" },
     { name: "Real Fresh Fruit & Mango", note: "Layered with seasonal apples, grapes, pomegranate, kiwi & mango" },
     { name: "Classic Cream Favorites", note: "Black Forest, White Forest, Pineapple, Butterscotch & Strawberry" },
-    { name: "Signature Specialty", note: "Red Velvet, Cassata, Honey Almond, Paan & Choco Walnuts" }
+    { name: "Signature Specialty", note: "Red Velvet, Cassata, Honey Almond, Paan & Choco Walnuts" },
+    { name: "Brownies, Chocolava & Bouquets", note: "Fresh eggless brownies, chocolava cups, piñatas & pre-order gift bouquets" }
   ],
 
   cakes: [

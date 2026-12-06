@@ -43,7 +43,7 @@
     const cleanNumber = (bakery.whatsappNumber || "").replace(/\D/g, "");
     if (!cleanNumber) return null;
     const text = cake
-      ? `Hi ${bakery.name}! I'd like to order "${cake.name}" (Code: ${cake.id}).`
+      ? `Hi ${bakery.name}! I'd like to order "${cake.name}".`
       : `Hi ${bakery.name}! I'd like to inquire about ordering a fresh eggless cake.`;
     return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
   }
@@ -150,7 +150,7 @@
               <strong>${item.name}</strong>
               <span>${item.weight}</span>
             </div>
-            <span class="rate-price">${formatPrice(item.price)}</span>
+            <span class="rate-price">${item.priceLabel || formatPrice(item.price)}</span>
           </div>
         `
         )
@@ -285,7 +285,6 @@
         : `<a class="btn btn-primary btn-sm" href="#order-info">Order Inquiry</a>`;
 
       body.innerHTML = `
-        <span class="cake-code">${cake.id}</span>
         <h3 class="cake-title">${cake.name}</h3>
         ${cake.description ? `<p class="cake-desc">${cake.description}</p>` : ""}
         <div class="price-list">${pricesHtml}</div>
@@ -331,7 +330,7 @@
     lightboxMediaEl.innerHTML = cake.image
       ? `<img src="${cake.image}" alt="${cake.name}" />`
       : createPlaceholderSvg("Your Cake Photo Here");
-    lightboxCodeEl.textContent = `${cake.id} • ${cake.category || "Custom"}`;
+    lightboxCodeEl.textContent = `${cake.category || "Custom"}`;
     lightboxTitleEl.textContent = cake.name;
     lightboxDescEl.textContent = cake.description || "";
     lightboxPricesEl.innerHTML = renderPricesMarkup(cake);

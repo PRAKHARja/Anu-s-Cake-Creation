@@ -232,12 +232,16 @@
     .rate-row {
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
+      gap: 2.5mm;
       border-bottom: 1px dashed var(--border);
       padding-bottom: 0.8mm;
     }
 
     .rate-row strong {
       color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .category-heading {
@@ -439,7 +443,7 @@
     <div class="pdf-highlights" id="pdf-highlights"></div>
 
     <section class="rate-box">
-      <h2>Standard Menu Rate Card (1 Pound / 400–500 g)</h2>
+      <h2>Main Menu &amp; Rate Card</h2>
       <div class="rate-grid" id="pdf-rate-grid"></div>
     </section>
 
@@ -457,7 +461,7 @@
     </section>
   </main>
 
-  <script src="data/catalog.js?v=14"></script>
+  <script src="data/catalog.js?v=15"></script>
   <script>
     (function () {
       const data = window.BAKERY_CATALOG;
@@ -516,7 +520,7 @@
 
       document.getElementById("pdf-rate-grid").innerHTML = (menuRates || [])
         .map(
-          (item) => `<div class="rate-row"><span>${item.name} (${item.weight})</span><strong>${bakery.currency || "₹"}${item.price}</strong></div>`
+          (item) => `<div class="rate-row"><span>${item.name} (${item.weight})</span><strong>${item.priceLabel || ((bakery.currency || "₹") + item.price)}</strong></div>`
         )
         .join("");
 
@@ -545,7 +549,7 @@
               : `<span class="pdf-price-pill custom">${cake.customPriceLabel || "Rate according to flavour & size"}</span>`;
 
             const waLink = waBase
-              ? `${waBase}?text=${encodeURIComponent(`Hi ${bakery.name}! I'd like to order "${cake.name}" (Code: ${cake.id}).`)}`
+              ? `${waBase}?text=${encodeURIComponent(`Hi ${bakery.name}! I'd like to order "${cake.name}".`)}`
               : "";
 
             card.innerHTML = `
@@ -554,7 +558,6 @@
                 ${cake.eggless ? '<span class="pdf-badge">100% Eggless</span>' : ""}
               </div>
               <div class="pdf-card-body">
-                <span class="pdf-code">${cake.id}</span>
                 <h3>${cake.name}</h3>
                 ${cake.description ? `<p class="pdf-desc">${cake.description}</p>` : ""}
                 <div class="pdf-card-foot">
