@@ -11,13 +11,16 @@
   <style>
     :root {
       --bg: #ffffff;
-      --bg-alt: #f2f7fd;
+      --bg-alt: #f3f9ff;
       --surface: #ffffff;
-      --ink: #0f2440;
-      --muted: #526782;
-      --accent: #1d63b8;
-      --accent-soft: #e6f0fc;
-      --border: #dce7f5;
+      --ink: #162c56;
+      --muted: #4b648a;
+      --accent: #1982e6;
+      --berry: #ec4879;
+      --gold: #f59e0b;
+      --mint: #0ea5a0;
+      --accent-soft: #e3f2ff;
+      --border: #d6e7fc;
     }
 
     * {
@@ -79,7 +82,8 @@
       margin: 1.5rem auto;
       background: var(--bg);
       padding: 12mm;
-      box-shadow: 0 12px 35px rgba(15, 36, 64, 0.15);
+      border-top: 5px solid var(--accent);
+      box-shadow: 0 12px 35px rgba(25, 130, 230, 0.16);
     }
 
     .pdf-header {
@@ -88,7 +92,8 @@
       justify-content: space-between;
       gap: 1rem;
       padding-bottom: 4.5mm;
-      border-bottom: 2px solid var(--accent);
+      border-bottom: 2.5px solid transparent;
+      border-image: linear-gradient(90deg, #1982e6, #ec4879, #f59e0b, #0ea5a0) 1;
       margin-bottom: 4.5mm;
     }
 
@@ -149,7 +154,7 @@
     }
 
     .trust-pill strong {
-      color: var(--accent);
+      color: #d97706;
     }
 
     .pdf-highlights {
@@ -161,10 +166,25 @@
 
     .pdf-hl {
       background: var(--bg-alt);
-      border-left: 2.5px solid var(--accent);
+      border-left: 3px solid var(--accent);
       border-radius: 2mm;
       padding: 2mm 2.8mm;
       font-size: 7.9pt;
+    }
+
+    .pdf-hl:nth-child(2) {
+      border-left-color: var(--berry);
+      background: #fff7fa;
+    }
+
+    .pdf-hl:nth-child(3) {
+      border-left-color: var(--gold);
+      background: #fffbeb;
+    }
+
+    .pdf-hl:nth-child(4) {
+      border-left-color: var(--mint);
+      background: #f0fdfa;
     }
 
     .pdf-hl strong {
@@ -428,7 +448,7 @@
     </section>
   </main>
 
-  <script src="data/catalog.js?v=11"></script>
+  <script src="data/catalog.js?v=12"></script>
   <script>
     (function () {
       const data = window.BAKERY_CATALOG;
