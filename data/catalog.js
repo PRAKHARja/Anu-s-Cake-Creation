@@ -159,39 +159,6 @@ window.BAKERY_CATALOG = {
       flavors: ["Chocolate & Roasted Walnuts"]
     },
     {
-      id: "ACC-49",
-      name: "Rich Fudge Chocolate Brownies",
-      category: "Chocolate Specials",
-      image: "images/cakes/Brownie.jpeg",
-      eggless: true,
-      customPriceLabel: "Freshly baked on order • Message for box rate",
-      description: "Decadent eggless fudge brownie squares with crackly tops and dark chocolate drizzle.",
-      prices: [],
-      flavors: ["Dark Chocolate Fudge"]
-    },
-    {
-      id: "ACC-50",
-      name: "Gift-Ribbon Chocolate Brownies",
-      category: "Chocolate Specials",
-      image: "images/cakes/Brownie 2.jpeg",
-      eggless: true,
-      customPriceLabel: "Freshly baked on order • Message for box rate",
-      description: "Festive gift-box style eggless chocolate brownies hand-piped with cream ribbon bows.",
-      prices: [],
-      flavors: ["Rich Chocolate Brownie"]
-    },
-    {
-      id: "ACC-51",
-      name: "Molten Choco Lava Cake",
-      category: "Chocolate Specials",
-      image: "images/cakes/ChocoLava Cake.jpeg",
-      eggless: true,
-      customPriceLabel: "Freshly baked on order • Message for pack rate",
-      description: "Warm, gooey eggless chocolate lava cups with an oozing dark-chocolate molten center.",
-      prices: [],
-      flavors: ["Molten Dark Chocolate"]
-    },
-    {
       id: "ACC-07",
       name: "Butterscotch Crunch Cake",
       category: "Signature & Classic",
@@ -621,6 +588,44 @@ window.BAKERY_CATALOG = {
       description: "Custom fondant monitor, keyboard, mouse, and headphones design for tech lovers and students.",
       prices: [],
       flavors: ["Custom Choice"]
+    },
+
+    // Brownies & Choco Lava
+    {
+      id: "ACC-49",
+      name: "Brownie",
+      category: "Brownies & Choco Lava",
+      image: "images/cakes/Brownie.jpeg",
+      eggless: true,
+      description: "Freshly baked eggless chocolate fudge brownie hand-piped with cream ribbon garnish.",
+      prices: [
+        { weight: "Per Piece", price: 50 }
+      ],
+      flavors: ["Chocolate Brownie"]
+    },
+    {
+      id: "ACC-50",
+      name: "Brownie Dry Fruit",
+      category: "Brownies & Choco Lava",
+      image: "images/cakes/Brownie dry fruits.jpeg",
+      eggless: true,
+      description: "Rich eggless dry-fruit chocolate brownie with crackly top, roasted nuts, and dark chocolate drizzle.",
+      prices: [
+        { weight: "Per Piece", price: 70 }
+      ],
+      flavors: ["Dry Fruit Chocolate Brownie"]
+    },
+    {
+      id: "ACC-51",
+      name: "Chocolava",
+      category: "Brownies & Choco Lava",
+      image: "images/cakes/ChocoLava.jpeg",
+      eggless: true,
+      description: "Warm, gooey eggless chocolava cup with a rich molten dark-chocolate center.",
+      prices: [
+        { weight: "Per Piece", price: 50 }
+      ],
+      flavors: ["Molten Dark Chocolate"]
     },
 
     // Pre-Order Bouquets & Gift Hampers
