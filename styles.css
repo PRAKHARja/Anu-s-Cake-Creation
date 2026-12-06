@@ -391,22 +391,19 @@ code {
 .highlight-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-top: 4px solid var(--accent);
+  border-top: 4px solid #1982e6;
   border-radius: var(--radius-sm);
   padding: 1.15rem 1.2rem;
   box-shadow: var(--shadow-sm);
 }
 
-.highlight-card:nth-child(2) {
-  border-top-color: var(--violet);
-}
-
+.highlight-card:nth-child(2),
 .highlight-card:nth-child(3) {
-  border-top-color: var(--aqua);
+  border-top-color: #10b981;
 }
 
 .highlight-card:nth-child(4) {
-  border-top-color: var(--mint);
+  border-top-color: #1982e6;
 }
 
 .highlight-card h3 {
