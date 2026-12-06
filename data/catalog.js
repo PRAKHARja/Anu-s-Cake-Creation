@@ -6,7 +6,7 @@ window.BAKERY_CATALOG = {
   bakery: {
     name: "Anu's Cake Creation",
     tagline: "Happiness Starts Here • 100% Homemade & Eggless Bakery",
-    logo: "images/brand/logo.jpg?v=13",
+    logo: "images/brand/logo.jpg?v=18",
     currency: "₹",
     egglessBadge: "100% Eggless • Hygienic Jain Kitchen • Fresh, Never Frozen",
     owner: "Anu Jain",
