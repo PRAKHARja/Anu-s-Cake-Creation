@@ -29,10 +29,10 @@ window.BAKERY_CATALOG = {
   },
 
   ratings: [
-    { platform: "Google", score: "4.7 ★ (472)" },
-    { platform: "Zomato", score: "4.6 ★ (3,992)" },
-    { platform: "Swiggy", score: "4.6 ★ (2,800+)" },
-    { platform: "JustDial", score: "4.5 ★ (1,472)" }
+    { platform: "Google", score: "4.7 ★" },
+    { platform: "Zomato", score: "4.6 ★" },
+    { platform: "Swiggy", score: "4.6 ★" },
+    { platform: "JustDial", score: "4.5 ★" }
   ],
 
   highlights: [
