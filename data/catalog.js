@@ -4,7 +4,7 @@
  */
 window.BAKERY_CATALOG = {
   bakery: {
-    name: "Anu's Cake Creation",
+    name: "Anu's Cake Creations",
     tagline: "Happiness Starts Here • 100% Homemade & Eggless Bakery",
     logo: "images/brand/logo.jpg?v=18",
     currency: "₹",
@@ -21,10 +21,11 @@ window.BAKERY_CATALOG = {
     websiteUrl: "https://prakharja.github.io/Anu-s-Cake-Creation/",
     city: "Kota, Rajasthan",
     addresses: [
-      "Shop No. 21, Rajeev Gandhi Nagar, Near Allen Safalya, Kota"
+      "Shop No. 21, Rajeev Gandhi Nagar, Near Allen Safalya, Kota",
+      "New Dhanmandi, Near Aerodrum Circle, Kota"
     ],
     advanceOrderNotice: "100% freshly baked to order (never frozen). Please pre-order custom & designer cakes in advance.",
-    pickupDeliveryNote: "Available across Kota — pickup from our outlet or local delivery. Pre-order bouquets also available.",
+    pickupDeliveryNote: "Available across Kota — pickup from our outlets or local delivery. Pre-order bouquets also available.",
     pdfFile: "Anus-Cake-Creation-Catalog.pdf"
   },
 
