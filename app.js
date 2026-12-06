@@ -98,12 +98,6 @@
     const hasOnlySamples = cakes.length > 0 && cakes.every((c) => c.isSample);
     sampleBanner.hidden = !hasOnlySamples;
 
-    const pdfTarget = bakery.pdfFile || "catalog-pdf.html";
-    ["nav-pdf-btn", "hero-pdf-btn", "footer-pdf-btn"].forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) el.href = pdfTarget;
-    });
-
     const zomatoUrl = bakery.zomatoUrl || "";
     ["hero-zomato-btn", "footer-zomato-btn"].forEach((id) => {
       const el = document.getElementById(id);
