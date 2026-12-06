@@ -29,17 +29,17 @@ window.BAKERY_CATALOG = {
   },
 
   ratings: [
-    { platform: "Google", score: "5.0 ★" },
-    { platform: "JustDial", score: "4.8 ★" },
-    { platform: "Swiggy", score: "4.4 ★" },
-    { platform: "Zomato", score: "4.3 ★" }
+    { platform: "Google", score: "4.7 ★ (472)" },
+    { platform: "Zomato", score: "4.6 ★ (3,992)" },
+    { platform: "Swiggy", score: "4.6 ★ (2.8K+)" },
+    { platform: "JustDial", score: "4.5 ★ (1,472)" }
   ],
 
   highlights: [
     { title: "100% Hygienic Jain Kitchen", note: "Zero eggs or non-veg ingredients anywhere in our kitchen." },
     { title: "Freshly Baked, Never Frozen", note: "Every cake is baked fresh to order—never stored 5–15 days." },
     { title: "Kota's First Rasmalai Cake", note: "Our signature 'King of Cakes' made with rich rasmalai & Peshawari pistachios." },
-    { title: "5,000+ Happy Customers", note: "Highest rated bakery in Kota across Google, Swiggy, Zomato & JustDial." }
+    { title: "8,700+ Customer Ratings", note: "4.7 ★ on Google, 4.6 ★ on Zomato & Swiggy, and 4.5 ★ on JustDial." }
   ],
 
   menuRates: [

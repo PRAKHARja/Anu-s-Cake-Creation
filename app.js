@@ -183,17 +183,17 @@
     }
     if (bakery.zomatoUrl) {
       chips.push(
-        `<a class="contact-chip" href="${bakery.zomatoUrl}" target="_blank" rel="noopener noreferrer">Order on Zomato (4.3 ★)</a>`
+        `<a class="contact-chip" href="${bakery.zomatoUrl}" target="_blank" rel="noopener noreferrer">Order on Zomato (4.6 ★)</a>`
       );
     }
     if (bakery.swiggyUrl) {
       chips.push(
-        `<a class="contact-chip" href="${bakery.swiggyUrl}" target="_blank" rel="noopener noreferrer">Order on Swiggy (4.4 ★)</a>`
+        `<a class="contact-chip" href="${bakery.swiggyUrl}" target="_blank" rel="noopener noreferrer">Order on Swiggy (4.6 ★)</a>`
       );
     }
     if (bakery.googleUrl) {
       chips.push(
-        `<a class="contact-chip" href="${bakery.googleUrl}" target="_blank" rel="noopener noreferrer">Google Reviews (5.0 ★)</a>`
+        `<a class="contact-chip" href="${bakery.googleUrl}" target="_blank" rel="noopener noreferrer">Google Reviews (4.7 ★)</a>`
       );
     }
     contactChipsEl.innerHTML = chips.join("");
