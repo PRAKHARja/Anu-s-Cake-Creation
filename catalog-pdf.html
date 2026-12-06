@@ -11,16 +11,15 @@
   <style>
     :root {
       --bg: #ffffff;
-      --bg-alt: #f3f9ff;
+      --bg-alt: #fff5f6;
       --surface: #ffffff;
-      --ink: #162c56;
-      --muted: #4b648a;
-      --accent: #1982e6;
-      --violet: #7c3aed;
-      --aqua: #0284c7;
-      --mint: #0ea5a0;
-      --accent-soft: #e3f2ff;
-      --border: #d6e7fc;
+      --ink: #3b1218;
+      --muted: #6f464d;
+      --accent: #c81e32;
+      --rose: #e11d48;
+      --mint: #10b981;
+      --accent-soft: #ffe6ea;
+      --border: #f5cdd4;
     }
 
     * {
@@ -31,7 +30,7 @@
       margin: 0;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: linear-gradient(155deg, #dcecff 0%, #ebe4ff 48%, #daf8eb 100%);
+      background: linear-gradient(155deg, #ffe2e7 0%, #fff7f8 48%, #ffe7ec 100%);
       line-height: 1.42;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -41,7 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 10;
-      background: #0f2440;
+      background: #450a14;
       color: #fff;
       padding: 0.75rem 1.25rem;
       display: flex;
@@ -80,10 +79,10 @@
     .sheet {
       width: 210mm;
       margin: 1.5rem auto;
-      background: linear-gradient(155deg, #e9f3ff 0%, #f3eeff 48%, #e6fbf1 100%);
+      background: linear-gradient(155deg, #ffebef 0%, #ffffff 48%, #ffedf1 100%);
       padding: 12mm;
       border-top: 5px solid var(--accent);
-      box-shadow: 0 12px 35px rgba(25, 130, 230, 0.16);
+      box-shadow: 0 12px 35px rgba(200, 30, 50, 0.16);
     }
 
     .pdf-header {
@@ -93,7 +92,7 @@
       gap: 1rem;
       padding-bottom: 4.5mm;
       border-bottom: 2.5px solid transparent;
-      border-image: linear-gradient(90deg, #1982e6, #7c3aed, #0284c7, #10b981) 1;
+      border-image: linear-gradient(90deg, #9f1224, #e11d48, #fb7185, #c81e32) 1;
       margin-bottom: 4.5mm;
     }
 
@@ -184,8 +183,8 @@
 
     .pdf-hl:nth-child(2),
     .pdf-hl:nth-child(3) {
-      border-left-color: #1982e6;
-      background: #eff6ff;
+      border-left-color: #c81e32;
+      background: #fff1f3;
     }
 
     .pdf-hl:nth-child(4) {
@@ -269,7 +268,7 @@
 
     .pdf-photo {
       height: 52mm;
-      background: #f2f7fd;
+      background: #fff5f7;
       padding: 2mm;
       position: relative;
       overflow: hidden;
@@ -399,7 +398,7 @@
 
     @media print {
       html {
-        background: linear-gradient(155deg, #e7f2ff 0%, #f1ecff 48%, #e4fbf2 100%) !important;
+        background: linear-gradient(155deg, #ffebef 0%, #ffffff 48%, #ffedf1 100%) !important;
         min-height: 100%;
       }
 
@@ -465,7 +464,7 @@
     </section>
   </main>
 
-  <script src="data/catalog.js?v=18"></script>
+  <script src="data/catalog.js?v=19"></script>
   <script>
     (function () {
       const data = window.BAKERY_CATALOG;

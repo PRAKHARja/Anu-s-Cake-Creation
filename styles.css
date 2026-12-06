@@ -1,22 +1,21 @@
 :root {
   --bg: #ffffff;
-  --bg-alt: #f3f9ff;
-  --bg-warm: #f6f3ff;
+  --bg-alt: #fff5f6;
+  --bg-warm: #ffecef;
   --surface: #ffffff;
-  --ink: #162c56;
-  --ink-muted: #4b648a;
-  --accent: #1982e6;
-  --accent-dark: #0f64bd;
-  --accent-soft: #e3f2ff;
-  --violet: #7c3aed;
-  --violet-soft: #f3e8ff;
-  --aqua: #0284c7;
-  --mint: #0ea5a0;
+  --ink: #3b1218;
+  --ink-muted: #6f464d;
+  --accent: #c81e32;
+  --accent-dark: #9f1224;
+  --accent-soft: #ffe6ea;
+  --rose: #e11d48;
+  --rose-soft: #ffe4ea;
+  --mint: #10b981;
   --whatsapp: #16a34a;
   --whatsapp-dark: #128c7e;
-  --border: #d6e7fc;
-  --shadow-sm: 0 4px 14px rgba(25, 130, 230, 0.08);
-  --shadow-md: 0 12px 32px rgba(25, 130, 230, 0.13);
+  --border: #f5cdd4;
+  --shadow-sm: 0 4px 14px rgba(200, 30, 50, 0.08);
+  --shadow-md: 0 12px 32px rgba(200, 30, 50, 0.14);
   --radius: 18px;
   --radius-sm: 12px;
   --font-display: "Playfair Display", Georgia, serif;
@@ -37,7 +36,7 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background: linear-gradient(155deg, #e5f1ff 0%, #f0ebff 36%, #e2faf0 70%, #e7f2ff 100%);
+  background: linear-gradient(155deg, #ffe8ec 0%, #fff9fa 36%, #ffedf0 70%, #fff5f7 100%);
   background-attachment: fixed;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -67,8 +66,8 @@ code {
 }
 
 .sample-banner {
-  background: #0f2440;
-  color: #f4f8fd;
+  background: #450a14;
+  color: #fff5f6;
   text-align: center;
   padding: 0.6rem 1rem;
   font-size: 0.88rem;
@@ -79,7 +78,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: linear-gradient(90deg, rgba(242, 248, 255, 0.94), rgba(246, 242, 255, 0.94), rgba(238, 253, 246, 0.94));
+  background: linear-gradient(90deg, rgba(255, 245, 247, 0.95), rgba(255, 255, 255, 0.96), rgba(255, 243, 246, 0.95));
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -88,7 +87,7 @@ code {
   content: "";
   display: block;
   height: 4px;
-  background: linear-gradient(90deg, #1982e6 0%, #7c3aed 36%, #0284c7 68%, #10b981 100%);
+  background: linear-gradient(90deg, #9f1224 0%, #e11d48 36%, #fb7185 68%, #c81e32 100%);
 }
 
 .header-inner {
@@ -171,25 +170,25 @@ code {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #1982e6, #2563eb);
+  background: linear-gradient(135deg, #c81e32, #9f1224);
   color: #fff;
-  box-shadow: 0 6px 16px rgba(25, 130, 230, 0.25);
+  box-shadow: 0 6px 16px rgba(200, 30, 50, 0.26);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(135deg, #0f64bd, #1d4ed8);
+  background: linear-gradient(135deg, #a81829, #830e1c);
 }
 
 .btn-secondary {
   background: var(--surface);
   color: var(--accent-dark);
-  border-color: #b7d7fa;
+  border-color: #f3bcc5;
   box-shadow: var(--shadow-sm);
 }
 
 .btn-secondary:hover {
-  border-color: var(--violet);
-  color: var(--violet);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn-outline {
@@ -204,13 +203,13 @@ code {
 }
 
 .btn-ghost {
-  background: var(--violet-soft);
-  color: var(--violet);
-  border-color: #ddd6fe;
+  background: var(--rose-soft);
+  color: var(--accent-dark);
+  border-color: #f7c0ca;
 }
 
 .btn-ghost:hover {
-  background: #e9d5ff;
+  background: #ffd4dc;
 }
 
 .btn-whatsapp {
@@ -245,10 +244,10 @@ code {
 .hero {
   padding: 3rem 0 2.75rem;
   background:
-    radial-gradient(circle at 88% 12%, rgba(25, 130, 230, 0.16), transparent 42%),
-    radial-gradient(circle at 12% 20%, rgba(124, 58, 237, 0.13), transparent 38%),
-    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 44%),
-    linear-gradient(145deg, rgba(229, 241, 255, 0.72), rgba(241, 235, 255, 0.65), rgba(226, 250, 240, 0.72));
+    radial-gradient(circle at 88% 12%, rgba(200, 30, 50, 0.14), transparent 42%),
+    radial-gradient(circle at 12% 20%, rgba(225, 29, 72, 0.11), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(251, 113, 133, 0.13), transparent 44%),
+    linear-gradient(145deg, rgba(255, 232, 236, 0.78), rgba(255, 255, 255, 0.78), rgba(255, 237, 240, 0.78));
 }
 
 .hero-inner {
@@ -264,9 +263,9 @@ code {
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #6d28d9;
-  background: linear-gradient(90deg, #f3e8ff, #e3f2ff);
-  border: 1px solid #d8b4fe;
+  color: #9f1224;
+  background: linear-gradient(90deg, #ffe4e8, #fff5f6);
+  border: 1px solid #f4b7c1;
   padding: 0.38rem 0.9rem;
   border-radius: 999px;
   margin-bottom: 1rem;
@@ -322,7 +321,7 @@ code {
 
 .hero-summary-card {
   background: var(--surface);
-  border: 1.5px solid #cfe4fc;
+  border: 1.5px solid #f5c3cb;
   border-top: 4px solid var(--accent);
   border-radius: var(--radius);
   padding: 1.5rem 1.65rem;
@@ -382,7 +381,7 @@ code {
 /* Highlights */
 .highlights-section {
   padding: 2.5rem 0;
-  background: linear-gradient(135deg, rgba(236, 253, 245, 0.68) 0%, rgba(238, 245, 255, 0.72) 100%);
+  background: linear-gradient(135deg, rgba(255, 238, 241, 0.72) 0%, rgba(255, 255, 255, 0.75) 100%);
   border-block: 1px solid var(--border);
 }
 
@@ -393,7 +392,7 @@ code {
 }
 
 .highlight-card {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--border);
   border-top: 4px solid #10b981;
   border-radius: var(--radius-sm);
@@ -403,7 +402,7 @@ code {
 
 .highlight-card:nth-child(2),
 .highlight-card:nth-child(3) {
-  border-top-color: #1982e6;
+  border-top-color: #c81e32;
 }
 
 .highlight-card:nth-child(4) {
@@ -447,7 +446,7 @@ code {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--violet);
+  color: var(--accent);
   margin-bottom: 0.25rem;
 }
 
@@ -516,10 +515,10 @@ code {
 }
 
 .pill.active {
-  background: linear-gradient(135deg, #1982e6, #7c3aed);
+  background: linear-gradient(135deg, #c81e32, #e11d48);
   border-color: transparent;
   color: #fff;
-  box-shadow: 0 4px 12px rgba(25, 130, 230, 0.25);
+  box-shadow: 0 4px 12px rgba(200, 30, 50, 0.26);
 }
 
 .cake-grid {
@@ -576,7 +575,7 @@ code {
   padding: 1.25rem;
   text-align: center;
   color: var(--ink-muted);
-  background: linear-gradient(145deg, #f7faff, #e6effa);
+  background: linear-gradient(145deg, #fff8f9, #ffeaee);
 }
 
 .cake-badges {
@@ -597,7 +596,7 @@ code {
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.96);
   color: var(--accent-dark);
-  border: 1px solid #d6e7fc;
+  border: 1px solid #f5cdd4;
   backdrop-filter: blur(4px);
 }
 
@@ -695,7 +694,7 @@ code {
 /* Menu Rate Card */
 .rates-section {
   padding: 2.75rem 0;
-  background: linear-gradient(135deg, rgba(232, 243, 255, 0.72), rgba(243, 237, 255, 0.72));
+  background: linear-gradient(135deg, rgba(255, 237, 240, 0.72), rgba(255, 255, 255, 0.76));
   border-top: 1px solid var(--border);
 }
 
@@ -737,7 +736,7 @@ code {
 /* Flavors */
 .flavors-section {
   padding: 2.75rem 0;
-  background: linear-gradient(135deg, rgba(229, 250, 241, 0.7), rgba(235, 245, 255, 0.72));
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.72), rgba(255, 239, 242, 0.74));
   border-top: 1px solid var(--border);
 }
 
@@ -769,7 +768,7 @@ code {
 /* Order Section */
 .order-section {
   padding: 3rem 0;
-  background: linear-gradient(135deg, rgba(240, 234, 255, 0.7), rgba(228, 244, 255, 0.74));
+  background: linear-gradient(135deg, rgba(255, 235, 239, 0.74), rgba(255, 250, 251, 0.78));
   border-top: 1px solid var(--border);
 }
 
@@ -853,7 +852,7 @@ a.contact-chip:hover {
   padding: 1.35rem 0;
   font-size: 0.86rem;
   color: var(--ink-muted);
-  background: linear-gradient(90deg, #e5f1ff, #f0ebff, #e2faf0);
+  background: linear-gradient(90deg, #ffe8ec, #fff9fa, #ffeaee);
 }
 
 .footer-inner {
@@ -880,7 +879,7 @@ a.contact-chip:hover {
 .lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(15, 36, 64, 0.72);
+  background: rgba(69, 10, 20, 0.72);
   backdrop-filter: blur(3px);
 }
 
