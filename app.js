@@ -2,7 +2,7 @@
   const data = window.BAKERY_CATALOG;
   if (!data) return;
 
-  const { bakery, flavors, cakes } = data;
+  const { bakery, ratings, highlights, menuRates, flavors, cakes } = data;
   let activeCategory = "All";
   let searchQuery = "";
 
@@ -15,6 +15,9 @@
   const heroBadgeEl = document.getElementById("hero-badge");
   const advanceNoticeEl = document.getElementById("advance-notice");
   const pickupNoteEl = document.getElementById("pickup-note");
+  const ratingsStripEl = document.getElementById("ratings-strip");
+  const highlightsGridEl = document.getElementById("highlights-grid");
+  const rateCardGridEl = document.getElementById("rate-card-grid");
   const categoryPillsEl = document.getElementById("category-pills");
   const cakeGridEl = document.getElementById("cake-grid");
   const emptyStateEl = document.getElementById("empty-state");
@@ -22,6 +25,7 @@
   const resetFiltersBtn = document.getElementById("reset-filters-btn");
   const flavorsGridEl = document.getElementById("flavors-grid");
   const contactChipsEl = document.getElementById("contact-chips");
+  const addressListEl = document.getElementById("address-list");
   const footerCopyEl = document.getElementById("footer-copy");
   const footerCityEl = document.getElementById("footer-city");
 
@@ -40,13 +44,25 @@
     const cleanNumber = (bakery.whatsappNumber || "").replace(/\D/g, "");
     if (!cleanNumber) return null;
     const text = cake
-      ? `Hi ${bakery.name}! I'd like to inquire about "${cake.name}" (Code: ${cake.id}).`
-      : `Hi ${bakery.name}! I'd like to order a custom cake from your catalog.`;
+      ? `Hi ${bakery.name}! I'd like to order "${cake.name}" (Code: ${cake.id}).`
+      : `Hi ${bakery.name}! I'd like to inquire about ordering a fresh eggless cake.`;
     return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
   }
 
   function formatPrice(amount) {
     return `${bakery.currency || "₹"}${Number(amount).toLocaleString("en-IN")}`;
+  }
+
+  function renderPricesMarkup(cake) {
+    if (cake.prices && cake.prices.length) {
+      return cake.prices
+        .map(
+          (p) =>
+            `<span class="price-chip">${p.weight}: <strong>${formatPrice(p.price)}</strong></span>`
+        )
+        .join("");
+    }
+    return `<span class="price-chip custom-rate">${cake.customPriceLabel || "Rate according to flavour & size"}</span>`;
   }
 
   function createPlaceholderSvg(label) {
@@ -56,12 +72,6 @@
           <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
           <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"></path>
           <path d="M2 21h20"></path>
-          <path d="M7 8v3"></path>
-          <path d="M12 8v3"></path>
-          <path d="M17 8v3"></path>
-          <path d="M7 4h.01"></path>
-          <path d="M12 4h.01"></path>
-          <path d="M17 4h.01"></path>
         </svg>
         <span>${label}</span>
       </div>
@@ -69,7 +79,7 @@
   }
 
   function initBakeryDetails() {
-    document.title = `${bakery.name} — Custom Cake Catalog`;
+    document.title = `${bakery.name} — 100% Eggless Custom Cake Catalog | Kota`;
     bakeryNameEl.textContent = bakery.name;
     bakeryTaglineEl.textContent = bakery.tagline;
     brandMonogramEl.textContent = (bakery.name || "A").trim().charAt(0).toUpperCase();
@@ -105,17 +115,71 @@
       }
     });
 
-    const chips = [];
-    if (bakery.phoneDisplay) chips.push(`Phone / WhatsApp: ${bakery.phoneDisplay}`);
-    if (bakery.instagramHandle) chips.push(`Instagram: ${bakery.instagramHandle}`);
-    if (bakery.city) chips.push(`Location: ${bakery.city}`);
+    if (ratingsStripEl && ratings) {
+      ratingsStripEl.innerHTML = ratings
+        .map((r) => `<span class="rating-pill">${r.platform}: <strong>${r.score}</strong></span>`)
+        .join("");
+    }
 
-    contactChipsEl.innerHTML = chips
-      .map((text) => `<span class="contact-chip">${text}</span>`)
-      .join("");
+    if (highlightsGridEl && highlights) {
+      highlightsGridEl.innerHTML = highlights
+        .map(
+          (h) => `
+          <div class="highlight-card">
+            <h3>${h.title}</h3>
+            <p>${h.note}</p>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    if (rateCardGridEl && menuRates) {
+      rateCardGridEl.innerHTML = menuRates
+        .map(
+          (item) => `
+          <div class="rate-item">
+            <div>
+              <strong>${item.name}</strong>
+              <span>${item.weight}</span>
+            </div>
+            <span class="rate-price">${formatPrice(item.price)}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    const chips = [];
+    if (bakery.owner) chips.push(`<span class="contact-chip">Owner: ${bakery.owner}</span>`);
+    if (bakery.phoneDisplay) {
+      const tel = bakery.phoneDisplay.replace(/\s+/g, "");
+      chips.push(`<a class="contact-chip" href="tel:${tel}">Call / WhatsApp: ${bakery.phoneDisplay}</a>`);
+    }
+    if (bakery.secondaryPhoneDisplay) {
+      const tel2 = bakery.secondaryPhoneDisplay.replace(/\s+/g, "");
+      chips.push(`<a class="contact-chip" href="tel:${tel2}">Alt Phone: ${bakery.secondaryPhoneDisplay}</a>`);
+    }
+    if (bakery.instagramUrl) {
+      chips.push(
+        `<a class="contact-chip" href="${bakery.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${bakery.instagramHandle}</a>`
+      );
+    }
+    if (bakery.googleUrl) {
+      chips.push(
+        `<a class="contact-chip" href="${bakery.googleUrl}" target="_blank" rel="noopener noreferrer">Google Reviews (5.0 ★)</a>`
+      );
+    }
+    contactChipsEl.innerHTML = chips.join("");
+
+    if (addressListEl && bakery.addresses) {
+      addressListEl.innerHTML = bakery.addresses
+        .map((addr) => `<div class="address-item">📍 ${addr}</div>`)
+        .join("");
+    }
 
     footerCopyEl.textContent = `© ${new Date().getFullYear()} ${bakery.name}`;
-    footerCityEl.textContent = bakery.city || "";
+    footerCityEl.textContent = `${bakery.city || ""} • 100% Eggless & Fresh`;
   }
 
   function renderCategories() {
@@ -146,6 +210,7 @@
         cake.name,
         cake.category,
         cake.description,
+        cake.customPriceLabel || "",
         ...(cake.flavors || [])
       ]
         .join(" ")
@@ -192,13 +257,7 @@
       const body = document.createElement("div");
       body.className = "cake-body";
 
-      const pricesHtml = (cake.prices || [])
-        .map(
-          (p) =>
-            `<span class="price-chip">${p.weight}: <strong>${formatPrice(p.price)}</strong></span>`
-        )
-        .join("");
-
+      const pricesHtml = renderPricesMarkup(cake);
       const flavorsHtml = (cake.flavors || [])
         .map((f) => `<span class="flavor-tag">${f}</span>`)
         .join("");
@@ -233,7 +292,7 @@
     badges.className = "cake-badges";
     badges.innerHTML = `
       <span class="badge">${cake.category || "Custom"}</span>
-      ${cake.eggless ? '<span class="badge badge-eggless">Eggless</span>' : ""}
+      ${cake.eggless ? '<span class="badge badge-eggless">100% Eggless</span>' : ""}
     `;
     container.appendChild(badges);
   }
@@ -258,12 +317,7 @@
     lightboxCodeEl.textContent = `${cake.id} • ${cake.category || "Custom"}`;
     lightboxTitleEl.textContent = cake.name;
     lightboxDescEl.textContent = cake.description || "";
-    lightboxPricesEl.innerHTML = (cake.prices || [])
-      .map(
-        (p) =>
-          `<span class="price-chip">${p.weight}: <strong>${formatPrice(p.price)}</strong></span>`
-      )
-      .join("");
+    lightboxPricesEl.innerHTML = renderPricesMarkup(cake);
 
     const waUrl = buildWhatsAppUrl(cake);
     lightboxActionEl.innerHTML = waUrl
