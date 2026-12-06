@@ -11,7 +11,6 @@
   const bakeryNameEl = document.getElementById("bakery-name");
   const bakeryTaglineEl = document.getElementById("bakery-tagline");
   const brandLogoEl = document.getElementById("brand-logo");
-  const brandMonogramEl = document.getElementById("brand-monogram");
   const heroBadgeEl = document.getElementById("hero-badge");
   const advanceNoticeEl = document.getElementById("advance-notice");
   const pickupNoteEl = document.getElementById("pickup-note");
@@ -82,13 +81,11 @@
     document.title = `${bakery.name} — 100% Eggless Custom Cake Catalog | Kota`;
     bakeryNameEl.textContent = bakery.name;
     bakeryTaglineEl.textContent = bakery.tagline;
-    brandMonogramEl.textContent = (bakery.name || "A").trim().charAt(0).toUpperCase();
 
-    if (bakery.logo) {
+    if (bakery.logo && brandLogoEl) {
       brandLogoEl.src = bakery.logo;
       brandLogoEl.alt = `${bakery.name} logo`;
       brandLogoEl.hidden = false;
-      brandMonogramEl.hidden = true;
     }
 
     if (bakery.egglessBadge) heroBadgeEl.textContent = bakery.egglessBadge;
