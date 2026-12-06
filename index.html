@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anu's Cake and Creation — Custom Cake Catalog</title>
+  <meta name="description" content="Explore custom handcrafted cake designs and pricing from Anu's Cake and Creation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="sample-banner" class="sample-banner" hidden>
+    <span><strong>Demo Preview:</strong> White &amp; Blue layout preview. Your own cake photos, pricing, and contact details will be added here.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brand-link">
+        <img id="brand-logo" class="brand-logo" alt="" hidden />
+        <div class="brand-monogram" id="brand-monogram" aria-hidden="true">A</div>
+        <div>
+          <span class="brand-name" id="bakery-name">Anu's Cake and Creation</span>
+          <span class="brand-tagline" id="bakery-tagline">Handcrafted Custom Cakes Made to Order</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#catalog">Designs</a>
+        <a href="#flavors">Flavors</a>
+        <a href="#order-info">How to Order</a>
+        <a href="catalog-pdf.html" class="btn btn-outline btn-sm" id="nav-pdf-btn">PDF Catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow" id="hero-badge">100% Eggless Options Available</span>
+          <h1>Custom Cake Designs, Crafted for Your Moments</h1>
+          <p class="hero-sub">
+            Browse our signature cake designs with transparent weight-wise pricing. Every cake is freshly baked to order and customizable to your celebration.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" class="btn btn-primary">Browse Cake Designs</a>
+            <a href="catalog-pdf.html" class="btn btn-secondary" id="hero-pdf-btn">View / Print PDF Catalog</a>
+            <a href="#order-info" class="btn btn-ghost" id="hero-wa-btn">Order via WhatsApp</a>
+          </div>
+        </div>
+        <div class="hero-summary-card">
+          <h2>Quick Ordering Guide</h2>
+          <ul class="summary-list">
+            <li>
+              <strong>Pick a Design</strong>
+              <span>Note the design code (e.g. <code>ACC-01</code>) from the catalog below.</span>
+            </li>
+            <li>
+              <strong>Choose Weight &amp; Flavor</strong>
+              <span>Select 500 g, 1 kg, or custom tiered sizes in your favorite sponge.</span>
+            </li>
+            <li>
+              <strong>Send on WhatsApp</strong>
+              <span>Click <em>Order This Design</em> on any card to message us directly.</span>
+            </li>
+          </ul>
+          <p class="notice-pill" id="advance-notice">Please place custom cake orders at least 24–48 hours in advance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Signature Collection</span>
+            <h2>Our Cake Designs &amp; Prices</h2>
+          </div>
+          <div class="catalog-controls">
+            <label class="search-box" aria-label="Search cake designs">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="search-input" type="search" placeholder="Search design, flavor, or code..." />
+            </label>
+          </div>
+        </div>
+
+        <div class="category-pills" id="category-pills" role="tablist" aria-label="Filter by cake category"></div>
+
+        <div id="cake-grid" class="cake-grid" aria-live="polite"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <p>No cake designs match your search. Try clearing the filter.</p>
+          <button type="button" class="btn btn-outline btn-sm" id="reset-filters-btn">Show All Designs</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="flavors" class="flavors-section">
+      <div class="container">
+        <div class="section-head compact">
+          <div>
+            <span class="section-kicker">Freshly Baked</span>
+            <h2>Available Flavors</h2>
+          </div>
+          <p class="section-sub">Most designs can be customized in any of our signature sponges and fillings.</p>
+        </div>
+        <div id="flavors-grid" class="flavors-grid"></div>
+      </div>
+    </section>
+
+    <section id="order-info" class="order-section">
+      <div class="container order-card">
+        <div class="order-details">
+          <span class="section-kicker">Custom Orders &amp; Inquiries</span>
+          <h2>Ready to Order Your Cake?</h2>
+          <p id="pickup-note">Pickup &amp; local delivery available (charges vary by distance).</p>
+          <div class="contact-chips" id="contact-chips"></div>
+        </div>
+        <div class="order-cta-box">
+          <p class="cta-label">Want to save or share our menu?</p>
+          <a href="catalog-pdf.html" class="btn btn-primary btn-block" id="footer-pdf-btn">Open Printable PDF Catalog</a>
+          <a href="#catalog" class="btn btn-outline btn-block" id="footer-wa-btn">Message on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-copy">© Anu's Cake and Creation</span>
+      <span id="footer-city"></span>
+    </div>
+  </footer>
+
+  <!-- Image Preview Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <div class="lightbox-body">
+        <span class="cake-code" id="lightbox-code"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+        <div id="lightbox-prices" class="price-list"></div>
+        <div id="lightbox-action"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

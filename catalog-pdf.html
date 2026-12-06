@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anu's Cake and Creation — Cake Price Catalog (PDF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #ffffff;
+      --ink: #0f2440;
+      --muted: #526782;
+      --accent: #1d63b8;
+      --gold: #3b82f6;
+      --border: #dce7f5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: #eaf1fa;
+      line-height: 1.45;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #0f2440;
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .toolbar-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.5rem 1rem;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .toolbar-btn.primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .toolbar-btn.secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 1.5rem auto;
+      background: var(--bg);
+      padding: 14mm;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    }
+
+    .pdf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 5mm;
+      border-bottom: 2px solid var(--gold);
+      margin-bottom: 6mm;
+    }
+
+    .pdf-brand {
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .pdf-logo {
+      width: 16mm;
+      height: 16mm;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .pdf-monogram {
+      width: 15mm;
+      height: 15mm;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #fff;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20pt;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .pdf-brand h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 21pt;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .pdf-brand p {
+      margin: 1mm 0 0;
+      font-size: 9.5pt;
+      color: var(--muted);
+    }
+
+    .pdf-contact {
+      text-align: right;
+      font-size: 8.8pt;
+      color: var(--muted);
+    }
+
+    .pdf-contact strong {
+      color: var(--ink);
+      display: block;
+      font-size: 9.5pt;
+    }
+
+    .category-heading {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 13.5pt;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.5mm;
+      margin: 5mm 0 3.5mm;
+      break-after: avoid;
+    }
+
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4.5mm;
+    }
+
+    .pdf-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4mm;
+      overflow: hidden;
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-photo {
+      height: 46mm;
+      background: #eef4fc;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pdf-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pdf-placeholder {
+      height: 100%;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 9pt;
+      font-weight: 600;
+      text-align: center;
+      padding: 4mm;
+    }
+
+    .pdf-badge {
+      position: absolute;
+      top: 2.5mm;
+      right: 2.5mm;
+      background: rgba(232, 245, 233, 0.95);
+      color: #216e39;
+      font-size: 7.5pt;
+      font-weight: 700;
+      padding: 0.8mm 2.2mm;
+      border-radius: 999px;
+    }
+
+    .pdf-card-body {
+      padding: 3.2mm 3.6mm 3.6mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-code {
+      font-size: 7.5pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .pdf-card-body h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 11.5pt;
+      margin: 0.5mm 0 1.5mm;
+    }
+
+    .pdf-desc {
+      margin: 0 0 2.5mm;
+      font-size: 8.3pt;
+      color: var(--muted);
+    }
+
+    .pdf-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5mm;
+      margin-top: auto;
+    }
+
+    .pdf-price-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2mm;
+      padding: 1mm 2.2mm;
+      font-size: 8.5pt;
+    }
+
+    .pdf-flavors-note {
+      margin-top: 2mm;
+      font-size: 7.8pt;
+      color: var(--muted);
+    }
+
+    .pdf-footer-box {
+      margin-top: 7mm;
+      padding: 4mm 4.5mm;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--gold);
+      border-radius: 3mm;
+      break-inside: avoid;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      font-size: 8.5pt;
+    }
+
+    .pdf-footer-box h4 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 10.5pt;
+      margin: 0 0 1.5mm;
+    }
+
+    .pdf-footer-box ul {
+      margin: 0;
+      padding-left: 4mm;
+      color: var(--muted);
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .toolbar {
+        display: none;
+      }
+
+      .sheet {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>Printable A4 Catalog Preview — Save as PDF from your browser's Print dialog</span>
+    <div class="toolbar-actions">
+      <a href="index.html" class="toolbar-btn secondary">Back to Website</a>
+      <button type="button" class="toolbar-btn primary" onclick="window.print()">Download / Print PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="pdf-header">
+      <div class="pdf-brand">
+        <img id="pdf-logo" class="pdf-logo" alt="" hidden />
+        <div id="pdf-monogram" class="pdf-monogram">A</div>
+        <div>
+          <h1 id="pdf-name">Anu's Cake and Creation</h1>
+          <p id="pdf-tagline">Handcrafted Custom Cakes Made to Order</p>
+        </div>
+      </div>
+      <div class="pdf-contact" id="pdf-contact"></div>
+    </header>
+
+    <div id="pdf-catalog-body"></div>
+
+    <section class="pdf-footer-box">
+      <div>
+        <h4>Available Flavors</h4>
+        <ul id="pdf-flavors"></ul>
+      </div>
+      <div>
+        <h4>Ordering &amp; Delivery Notes</h4>
+        <ul id="pdf-notes"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/catalog.js"></script>
+  <script>
+    (function () {
+      const data = window.BAKERY_CATALOG;
+      if (!data) return;
+      const { bakery, flavors, cakes } = data;
+
+      document.title = bakery.name + " — Cake Price Catalog";
+      document.getElementById("pdf-name").textContent = bakery.name;
+      document.getElementById("pdf-tagline").textContent = bakery.tagline;
+      document.getElementById("pdf-monogram").textContent = (bakery.name || "A").trim().charAt(0).toUpperCase();
+
+      if (bakery.logo) {
+        const logo = document.getElementById("pdf-logo");
+        logo.src = bakery.logo;
+        logo.alt = bakery.name + " logo";
+        logo.hidden = false;
+        document.getElementById("pdf-monogram").hidden = true;
+      }
+
+      const contactLines = [];
+      if (bakery.phoneDisplay) contactLines.push("<strong>WhatsApp / Call: " + bakery.phoneDisplay + "</strong>");
+      if (bakery.instagramHandle) contactLines.push("Instagram: " + bakery.instagramHandle);
+      if (bakery.city) contactLines.push(bakery.city);
+      document.getElementById("pdf-contact").innerHTML = contactLines.join("<br />");
+
+      const categories = [...new Set(cakes.map((c) => c.category || "Custom Cakes"))];
+      const bodyEl = document.getElementById("pdf-catalog-body");
+
+      categories.forEach((category) => {
+        const heading = document.createElement("h2");
+        heading.className = "category-heading";
+        heading.textContent = category;
+        bodyEl.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.className = "pdf-grid";
+
+        cakes
+          .filter((c) => (c.category || "Custom Cakes") === category)
+          .forEach((cake) => {
+            const card = document.createElement("article");
+            card.className = "pdf-card";
+
+            const priceHtml = (cake.prices || [])
+              .map((p) => `<span class="pdf-price-pill">${p.weight}: <strong>${bakery.currency || "₹"}${Number(p.price).toLocaleString("en-IN")}</strong></span>`)
+              .join("");
+
+            const mediaHtml = cake.image
+              ? `<img src="${cake.image}" alt="${cake.name}" />`
+              : `<div class="pdf-placeholder">Your Cake Photo Here</div>`;
+
+            card.innerHTML = `
+              <div class="pdf-photo">
+                ${mediaHtml}
+                ${cake.eggless ? '<span class="pdf-badge">Eggless</span>' : ""}
+              </div>
+              <div class="pdf-card-body">
+                <span class="pdf-code">${cake.id}</span>
+                <h3>${cake.name}</h3>
+                ${cake.description ? `<p class="pdf-desc">${cake.description}</p>` : ""}
+                <div class="pdf-prices">${priceHtml}</div>
+                ${cake.flavors && cake.flavors.length ? `<div class="pdf-flavors-note">Flavors: ${cake.flavors.join(", ")}</div>` : ""}
+              </div>
+            `;
+            grid.appendChild(card);
+          });
+
+        bodyEl.appendChild(grid);
+      });
+
+      document.getElementById("pdf-flavors").innerHTML = (flavors || [])
+        .map((f) => `<li><strong>${f.name}</strong>${f.note ? " — " + f.note : ""}</li>`)
+        .join("");
+
+      const notes = [
+        bakery.egglessBadge,
+        bakery.advanceOrderNotice,
+        bakery.pickupDeliveryNote
+      ].filter(Boolean);
+      document.getElementById("pdf-notes").innerHTML = notes.map((n) => `<li>${n}</li>`).join("");
+    })();
+  </script>
+</body>
+</html>
