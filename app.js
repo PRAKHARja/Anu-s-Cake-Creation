@@ -104,6 +104,14 @@
       if (el) el.href = pdfTarget;
     });
 
+    const zomatoUrl = bakery.zomatoUrl || "";
+    ["hero-zomato-btn", "footer-zomato-btn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el && zomatoUrl) {
+        el.href = zomatoUrl;
+      }
+    });
+
     const generalWa = buildWhatsAppUrl(null);
     ["hero-wa-btn", "footer-wa-btn"].forEach((id) => {
       const el = document.getElementById(id);
@@ -163,6 +171,11 @@
     if (bakery.instagramUrl) {
       chips.push(
         `<a class="contact-chip" href="${bakery.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram: ${bakery.instagramHandle}</a>`
+      );
+    }
+    if (bakery.zomatoUrl) {
+      chips.push(
+        `<a class="contact-chip" href="${bakery.zomatoUrl}" target="_blank" rel="noopener noreferrer">Order on Zomato (4.3 ★)</a>`
       );
     }
     if (bakery.googleUrl) {

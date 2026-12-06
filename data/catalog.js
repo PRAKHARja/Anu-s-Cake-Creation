@@ -15,6 +15,7 @@ window.BAKERY_CATALOG = {
     secondaryPhoneDisplay: "+91 94130 35242",
     instagramHandle: "@anuscakecreations",
     instagramUrl: "https://www.instagram.com/anuscakecreations/",
+    zomatoUrl: "https://zomato.onelink.me/xqzv/lkgwc6fb",
     googleUrl: "https://g.co/kgs/sztr6t",
     city: "Kota, Rajasthan",
     addresses: [
@@ -366,7 +367,139 @@ window.BAKERY_CATALOG = {
       flavors: ["Dark Chocolate"]
     },
 
-    // Designer & Theme Cakes
+    // Designer & Theme Cakes (including Instagram Showcase)
+    {
+      id: "ACC-36",
+      name: "Butterfly Wings Designer Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-butterfly-wings.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Sculpted butterfly cake with textured sky-blue & white wing and pink-lavender rosette wing with gold pearls.",
+      prices: [],
+      flavors: ["Chocolate Truffle", "Custom Choice"]
+    },
+    {
+      id: "ACC-37",
+      name: "3-Tier Frozen Elsa & Anna Castle Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-frozen-3tier.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Grand 3-tier ice-blue Frozen theme cake with white chocolate drips, snowflakes, Elsa, Anna & Olaf toppers.",
+      prices: [],
+      flavors: ["Chocolate", "Custom Choice"]
+    },
+    {
+      id: "ACC-38",
+      name: "2-Tier 30th Anniversary Floral Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-30th-anniversary-2tier.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Luxury two-tier white celebration cake adorned with red & pink roses, baby's breath, and gold accents.",
+      prices: [],
+      flavors: ["Cassata", "Custom Choice"]
+    },
+    {
+      id: "ACC-39",
+      name: "Stock Market / Trading Theme Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-trading-theme.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Custom trader birthday cake featuring edible candlestick chart laptop, mug, gold coins & Buy/Sell plaques.",
+      prices: [],
+      flavors: ["Black Forest", "Custom Choice"]
+    },
+    {
+      id: "ACC-40",
+      name: "Floral-Arch Anniversary Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-floral-arch-anniversary.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Textured buttercream daisy cake framed inside an illuminated red-rose & baby's-breath floral arch.",
+      prices: [],
+      flavors: ["Pineapple", "Custom Choice"]
+    },
+    {
+      id: "ACC-41",
+      name: "Spider-Man Chocolate Theme Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-spiderman-theme.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Glossy dark-chocolate ganache kids cake with Spider-Man mask centerpiece, red/black spheres & action toppers.",
+      prices: [],
+      flavors: ["Chocolate Truffle", "Custom Choice"]
+    },
+    {
+      id: "ACC-42",
+      name: "2-Tier Teddy Bear & Clouds 1st Birthday",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-teddy-clouds-2tier.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Two-tier pastel blue & white 1st birthday cake topped with a fondant teddy bear, clouds, and gold spheres.",
+      prices: [],
+      flavors: ["Pineapple", "Custom Choice"]
+    },
+    {
+      id: "ACC-43",
+      name: "Sculpted Flower Bouquet Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-bouquet-cake.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Hand-piped cake shaped like a wrapped floral bouquet with vibrant buttercream blooms and pink ribbon.",
+      prices: [],
+      flavors: ["Custom Choice"]
+    },
+    {
+      id: "ACC-44",
+      name: "Waffle Ice Cream Cone Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-ice-cream-cone.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Fun celebration cake ringed with waffle cones piped with pastel pink, mint, and vanilla buttercream swirls.",
+      prices: [],
+      flavors: ["Custom Choice"]
+    },
+    {
+      id: "ACC-45",
+      name: "Pink Ombré & Gold Leaf Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-pink-ombre-19th.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Elegant pastel pink-to-white ombré cake finished with edible gold leaf, blossoms, and slender candles.",
+      prices: [],
+      flavors: ["Black Forest", "Custom Choice"]
+    },
+    {
+      id: "ACC-46",
+      name: "Artist Paint Palette & Brushes Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-artist-palette.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Creative art-lover cake decorated with edible paint dabs, fondant brushes, paint tubes & mini art cards.",
+      prices: [],
+      flavors: ["Chocolate", "Custom Choice"]
+    },
+    {
+      id: "ACC-47",
+      name: "Oreo Monster Party Cake",
+      category: "Designer & Tiered",
+      image: "images/cakes/ig-oreo-monster.jpg",
+      eggless: true,
+      customPriceLabel: "Rate according to flavour & size",
+      description: "Whimsical Oreo cookie cake topped with crushed cookie crumbles, rainbow sprinkles, and party-hat Oreo characters.",
+      prices: [],
+      flavors: ["Oreo Cream", "Custom Choice"]
+    },
     {
       id: "ACC-25",
       name: "3-Tier Floral Engagement Cake",

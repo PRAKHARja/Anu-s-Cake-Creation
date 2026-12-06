@@ -404,7 +404,7 @@
     </section>
   </main>
 
-  <script src="data/catalog.js?v=3"></script>
+  <script src="data/catalog.js?v=4"></script>
   <script>
     (function () {
       const data = window.BAKERY_CATALOG;
@@ -488,6 +488,7 @@
       const notes = [
         bakery.advanceOrderNotice,
         bakery.pickupDeliveryNote,
+        bakery.zomatoUrl ? "Order on Zomato: " + bakery.zomatoUrl : "",
         bakery.instagramUrl ? "Instagram: " + bakery.instagramUrl : "",
         bakery.googleUrl ? "Google Reviews: " + bakery.googleUrl : ""
       ].filter(Boolean);

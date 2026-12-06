@@ -209,6 +209,15 @@ code {
   background: #d4e5fa;
 }
 
+.btn-zomato {
+  background: #e23744;
+  color: #fff;
+}
+
+.btn-zomato:hover {
+  background: #c82330;
+}
+
 /* Hero */
 .hero {
   padding: 3rem 0 2.75rem;
