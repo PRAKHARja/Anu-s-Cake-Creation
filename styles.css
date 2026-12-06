@@ -1,17 +1,19 @@
 :root {
   --bg: #ffffff;
   --bg-alt: #f3f9ff;
-  --bg-warm: #fff7fa;
+  --bg-warm: #f6f3ff;
   --surface: #ffffff;
   --ink: #162c56;
   --ink-muted: #4b648a;
   --accent: #1982e6;
   --accent-dark: #0f64bd;
   --accent-soft: #e3f2ff;
-  --berry: #ec4879;
-  --berry-soft: #ffe8f0;
-  --gold: #f59e0b;
+  --violet: #7c3aed;
+  --violet-soft: #f3e8ff;
+  --aqua: #0284c7;
   --mint: #0ea5a0;
+  --whatsapp: #16a34a;
+  --whatsapp-dark: #128c7e;
   --border: #d6e7fc;
   --shadow-sm: 0 4px 14px rgba(25, 130, 230, 0.08);
   --shadow-md: 0 12px 32px rgba(25, 130, 230, 0.13);
@@ -85,7 +87,7 @@ code {
   content: "";
   display: block;
   height: 4px;
-  background: linear-gradient(90deg, #1982e6 0%, #ec4879 38%, #f59e0b 70%, #0ea5a0 100%);
+  background: linear-gradient(90deg, #1982e6 0%, #7c3aed 36%, #0284c7 68%, #10b981 100%);
 }
 
 .header-inner {
@@ -184,8 +186,8 @@ code {
 }
 
 .btn-secondary:hover {
-  border-color: var(--berry);
-  color: var(--berry);
+  border-color: var(--violet);
+  color: var(--violet);
 }
 
 .btn-outline {
@@ -200,13 +202,23 @@ code {
 }
 
 .btn-ghost {
-  background: var(--berry-soft);
-  color: #be185d;
-  border-color: #fbcfe8;
+  background: var(--violet-soft);
+  color: var(--violet);
+  border-color: #ddd6fe;
 }
 
 .btn-ghost:hover {
-  background: #fbd5e5;
+  background: #e9d5ff;
+}
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, #20bd5a, #128c7e);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(18, 140, 126, 0.24);
+}
+
+.btn-whatsapp:hover {
+  background: linear-gradient(135deg, #16a34a, #0e7266);
 }
 
 .btn-zomato {
@@ -232,8 +244,8 @@ code {
   padding: 3rem 0 2.75rem;
   background:
     radial-gradient(circle at 88% 12%, rgba(25, 130, 230, 0.14), transparent 40%),
-    radial-gradient(circle at 12% 20%, rgba(236, 72, 121, 0.11), transparent 36%),
-    radial-gradient(circle at 50% 90%, rgba(245, 158, 11, 0.1), transparent 42%);
+    radial-gradient(circle at 12% 20%, rgba(124, 58, 237, 0.11), transparent 36%),
+    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.1), transparent 42%);
 }
 
 .hero-inner {
@@ -249,9 +261,9 @@ code {
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #be185d;
-  background: linear-gradient(90deg, #ffe8f0, #e3f2ff);
-  border: 1px solid #f7c7da;
+  color: #6d28d9;
+  background: linear-gradient(90deg, #f3e8ff, #e3f2ff);
+  border: 1px solid #d8b4fe;
   padding: 0.38rem 0.9rem;
   border-radius: 999px;
   margin-bottom: 1rem;
@@ -297,7 +309,12 @@ code {
 }
 
 .rating-pill strong {
-  color: #d97706;
+  background: #059669;
+  color: #fff;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
 }
 
 .hero-summary-card {
@@ -361,7 +378,7 @@ code {
 /* Highlights */
 .highlights-section {
   padding: 2.5rem 0;
-  background: linear-gradient(180deg, #f3f9ff 0%, #fff9fb 100%);
+  background: linear-gradient(180deg, #f3f9ff 0%, #f7f4ff 100%);
   border-block: 1px solid var(--border);
 }
 
@@ -381,11 +398,11 @@ code {
 }
 
 .highlight-card:nth-child(2) {
-  border-top-color: var(--berry);
+  border-top-color: var(--violet);
 }
 
 .highlight-card:nth-child(3) {
-  border-top-color: var(--gold);
+  border-top-color: var(--aqua);
 }
 
 .highlight-card:nth-child(4) {
@@ -429,7 +446,7 @@ code {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--berry);
+  color: var(--violet);
   margin-bottom: 0.25rem;
 }
 
@@ -498,7 +515,7 @@ code {
 }
 
 .pill.active {
-  background: linear-gradient(135deg, #1982e6, #ec4879);
+  background: linear-gradient(135deg, #1982e6, #7c3aed);
   border-color: transparent;
   color: #fff;
   box-shadow: 0 4px 12px rgba(25, 130, 230, 0.25);

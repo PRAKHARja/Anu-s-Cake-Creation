@@ -16,8 +16,8 @@
       --ink: #162c56;
       --muted: #4b648a;
       --accent: #1982e6;
-      --berry: #ec4879;
-      --gold: #f59e0b;
+      --violet: #7c3aed;
+      --aqua: #0284c7;
       --mint: #0ea5a0;
       --accent-soft: #e3f2ff;
       --border: #d6e7fc;
@@ -93,7 +93,7 @@
       gap: 1rem;
       padding-bottom: 4.5mm;
       border-bottom: 2.5px solid transparent;
-      border-image: linear-gradient(90deg, #1982e6, #ec4879, #f59e0b, #0ea5a0) 1;
+      border-image: linear-gradient(90deg, #1982e6, #7c3aed, #0284c7, #10b981) 1;
       margin-bottom: 4.5mm;
     }
 
@@ -153,8 +153,17 @@
       color: var(--ink);
     }
 
-    .trust-pill strong {
-      color: #d97706;
+    .trust-pill strong.rating-score {
+      background: #059669;
+      color: #fff;
+      padding: 0.35mm 1.65mm;
+      border-radius: 999px;
+      font-size: 7.4pt;
+      margin-left: 0.5mm;
+    }
+
+    .trust-pill strong.eggless-mark {
+      color: #047857;
     }
 
     .pdf-highlights {
@@ -173,18 +182,18 @@
     }
 
     .pdf-hl:nth-child(2) {
-      border-left-color: var(--berry);
-      background: #fff7fa;
+      border-left-color: var(--violet);
+      background: #f5f3ff;
     }
 
     .pdf-hl:nth-child(3) {
-      border-left-color: var(--gold);
-      background: #fffbeb;
+      border-left-color: var(--aqua);
+      background: #eef9ff;
     }
 
     .pdf-hl:nth-child(4) {
       border-left-color: var(--mint);
-      background: #f0fdfa;
+      background: #ecfdf5;
     }
 
     .pdf-hl strong {
@@ -448,7 +457,7 @@
     </section>
   </main>
 
-  <script src="data/catalog.js?v=12"></script>
+  <script src="data/catalog.js?v=13"></script>
   <script>
     (function () {
       const data = window.BAKERY_CATALOG;
@@ -496,10 +505,10 @@
         .map((r) => {
           const url = platformUrls[r.platform];
           return url
-            ? `<a class="trust-pill" href="${url}">${r.platform}: <strong>${r.score}</strong></a>`
-            : `<span class="trust-pill">${r.platform}: <strong>${r.score}</strong></span>`;
+            ? `<a class="trust-pill" href="${url}">${r.platform}: <strong class="rating-score">${r.score}</strong></a>`
+            : `<span class="trust-pill">${r.platform}: <strong class="rating-score">${r.score}</strong></span>`;
         })
-        .join("") + `<span class="trust-pill"><strong>100% Eggless</strong> • Hygienic Jain Kitchen</span>`;
+        .join("") + `<span class="trust-pill"><strong class="eggless-mark">100% Eggless</strong> • Hygienic Jain Kitchen</span>`;
 
       document.getElementById("pdf-highlights").innerHTML = (highlights || [])
         .map((h) => `<div class="pdf-hl"><strong>${h.title}</strong><span>${h.note}</span></div>`)

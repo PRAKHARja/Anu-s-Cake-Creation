@@ -6,7 +6,7 @@ window.BAKERY_CATALOG = {
   bakery: {
     name: "Anu's Cake Creation",
     tagline: "Happiness Starts Here • 100% Homemade & Eggless Bakery",
-    logo: "images/brand/logo.jpg?v=12",
+    logo: "images/brand/logo.jpg?v=13",
     currency: "₹",
     egglessBadge: "100% Eggless • Hygienic Jain Kitchen • Fresh, Never Frozen",
     owner: "Anu Jain",
@@ -47,18 +47,18 @@ window.BAKERY_CATALOG = {
     { name: "Pineapple", weight: "1 Pound (400 g)", price: 300 },
     { name: "Butterscotch", weight: "1 Pound (400 g)", price: 300 },
     { name: "Chocolate", weight: "1 Pound (400 g)", price: 350 },
-    { name: "White Forest", weight: "1 Pound (500 g)", price: 400 },
+    { name: "White Forest", weight: "1 Pound (400 g)", price: 400 },
     { name: "Honey Almond", weight: "1 Pound (400 g)", price: 400 },
     { name: "Red Velvet", weight: "1 Pound (400 g)", price: 400 },
     { name: "Paan Cake", weight: "1 Pound (400 g)", price: 400 },
     { name: "Real Mixed Fruit", weight: "1 Pound (500 g)", price: 450 },
-    { name: "Fresh Mango", weight: "1 Pound (500 g)", price: 450 },
+    { name: "Fresh Mango", weight: "1 Pound (500 g)", price: 500 },
     { name: "Chocolate Truffle", weight: "1 Pound (400 g)", price: 450 },
-    { name: "Fresh Strawberry", weight: "1 Pound (500 g)", price: 500 },
+    { name: "Fresh Strawberry", weight: "1 Pound (500 g)", price: 600 },
     { name: "Cassata", weight: "1 Pound (500 g)", price: 500 },
-    { name: "Rasmalai (King of Cakes)", weight: "500 g / 1 kg", price: 500 },
+    { name: "Rasmalai (King of Cakes)", weight: "500 g", price: 500 },
     { name: "Fondant Cake", weight: "1 Pound (400–500 g)", price: 500 },
-    { name: "Choco Walnuts", weight: "1 Pound (400–500 g)", price: 500 }
+    { name: "Choco Walnut Cake", weight: "1 Pound (400–500 g)", price: 600 }
   ],
 
   flavors: [
@@ -147,6 +147,51 @@ window.BAKERY_CATALOG = {
       flavors: ["Classic Chocolate"]
     },
     {
+      id: "ACC-48",
+      name: "Choco Walnut Cake",
+      category: "Chocolate Specials",
+      image: "images/cakes/Choco Walnut.jpeg",
+      eggless: true,
+      description: "Rich dark chocolate truffle sponge crowned with roasted walnut halves and glossy chocolate drizzle.",
+      prices: [
+        { weight: "1 Pound (400–500 g)", price: 600 }
+      ],
+      flavors: ["Chocolate & Roasted Walnuts"]
+    },
+    {
+      id: "ACC-49",
+      name: "Rich Fudge Chocolate Brownies",
+      category: "Chocolate Specials",
+      image: "images/cakes/Brownie.jpeg",
+      eggless: true,
+      customPriceLabel: "Freshly baked on order • Message for box rate",
+      description: "Decadent eggless fudge brownie squares with crackly tops and dark chocolate drizzle.",
+      prices: [],
+      flavors: ["Dark Chocolate Fudge"]
+    },
+    {
+      id: "ACC-50",
+      name: "Gift-Ribbon Chocolate Brownies",
+      category: "Chocolate Specials",
+      image: "images/cakes/Brownie 2.jpeg",
+      eggless: true,
+      customPriceLabel: "Freshly baked on order • Message for box rate",
+      description: "Festive gift-box style eggless chocolate brownies hand-piped with cream ribbon bows.",
+      prices: [],
+      flavors: ["Rich Chocolate Brownie"]
+    },
+    {
+      id: "ACC-51",
+      name: "Molten Choco Lava Cake",
+      category: "Chocolate Specials",
+      image: "images/cakes/ChocoLava Cake.jpeg",
+      eggless: true,
+      customPriceLabel: "Freshly baked on order • Message for pack rate",
+      description: "Warm, gooey eggless chocolate lava cups with an oozing dark-chocolate molten center.",
+      prices: [],
+      flavors: ["Molten Dark Chocolate"]
+    },
+    {
       id: "ACC-07",
       name: "Butterscotch Crunch Cake",
       category: "Signature & Classic",
@@ -178,7 +223,7 @@ window.BAKERY_CATALOG = {
       eggless: true,
       description: "Velvety vanilla sponge coated in white chocolate curls, whipped cream rosettes, and cherry accents.",
       prices: [
-        { weight: "1 Pound (500 g)", price: 400 }
+        { weight: "1 Pound (400 g)", price: 400 }
       ],
       flavors: ["White Forest"]
     },
@@ -286,7 +331,7 @@ window.BAKERY_CATALOG = {
       eggless: true,
       description: "Creamy mango sponge topped with fresh ripe mango cubes and piped cream roses.",
       prices: [
-        { weight: "1 Pound (500 g)", price: 450 }
+        { weight: "1 Pound (500 g)", price: 500 }
       ],
       flavors: ["Fresh Mango"]
     },
@@ -298,7 +343,7 @@ window.BAKERY_CATALOG = {
       eggless: true,
       description: "Pink whipped cream cake finished with strawberry glaze drips and fresh strawberries.",
       prices: [
-        { weight: "1 Pound (500 g)", price: 500 }
+        { weight: "1 Pound (500 g)", price: 600 }
       ],
       flavors: ["Fresh Strawberry"]
     },
