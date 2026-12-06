@@ -6,7 +6,7 @@ window.BAKERY_CATALOG = {
   bakery: {
     name: "Anu's Cake Creations",
     tagline: "Happiness Starts Here • 100% Homemade & Eggless Bakery",
-    logo: "images/brand/logo.jpg?v=18",
+    logo: "images/brand/logo.jpg?v=21",
     currency: "₹",
     egglessBadge: "100% Eggless • Hygienic Jain Kitchen • Fresh, Never Frozen",
     owner: "Anu Jain",
@@ -18,7 +18,7 @@ window.BAKERY_CATALOG = {
     zomatoUrl: "https://zomato.onelink.me/xqzv/lkgwc6fb",
     swiggyUrl: "https://www.swiggy.com/menu/155140?source=sharing",
     googleUrl: "https://g.co/kgs/sztr6t",
-    websiteUrl: "https://prakharja.github.io/Anu-s-Cake-Creation/",
+    websiteUrl: "https://anucakecreations.in/",
     city: "Kota, Rajasthan",
     addresses: [
       "Shop No. 21, Rajeev Gandhi Nagar, Near Allen Safalya, Kota",
