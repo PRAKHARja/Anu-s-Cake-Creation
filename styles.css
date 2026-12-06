@@ -37,7 +37,8 @@ body {
   margin: 0;
   font-family: var(--font-body);
   color: var(--ink);
-  background: var(--bg);
+  background: linear-gradient(155deg, #e5f1ff 0%, #f0ebff 36%, #e2faf0 70%, #e7f2ff 100%);
+  background-attachment: fixed;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -78,8 +79,8 @@ code {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(10px);
+  background: linear-gradient(90deg, rgba(242, 248, 255, 0.94), rgba(246, 242, 255, 0.94), rgba(238, 253, 246, 0.94));
+  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -243,9 +244,10 @@ code {
 .hero {
   padding: 3rem 0 2.75rem;
   background:
-    radial-gradient(circle at 88% 12%, rgba(25, 130, 230, 0.14), transparent 40%),
-    radial-gradient(circle at 12% 20%, rgba(124, 58, 237, 0.11), transparent 36%),
-    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.1), transparent 42%);
+    radial-gradient(circle at 88% 12%, rgba(25, 130, 230, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 20%, rgba(124, 58, 237, 0.13), transparent 38%),
+    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), transparent 44%),
+    linear-gradient(145deg, rgba(229, 241, 255, 0.72), rgba(241, 235, 255, 0.65), rgba(226, 250, 240, 0.72));
 }
 
 .hero-inner {
@@ -378,7 +380,7 @@ code {
 /* Highlights */
 .highlights-section {
   padding: 2.5rem 0;
-  background: linear-gradient(180deg, #f3f9ff 0%, #f7f4ff 100%);
+  background: linear-gradient(135deg, rgba(236, 253, 245, 0.68) 0%, rgba(238, 245, 255, 0.72) 100%);
   border-block: 1px solid var(--border);
 }
 
@@ -389,9 +391,9 @@ code {
 }
 
 .highlight-card {
-  background: var(--surface);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border);
-  border-top: 4px solid #1982e6;
+  border-top: 4px solid #10b981;
   border-radius: var(--radius-sm);
   padding: 1.15rem 1.2rem;
   box-shadow: var(--shadow-sm);
@@ -399,11 +401,11 @@ code {
 
 .highlight-card:nth-child(2),
 .highlight-card:nth-child(3) {
-  border-top-color: #10b981;
+  border-top-color: #1982e6;
 }
 
 .highlight-card:nth-child(4) {
-  border-top-color: #1982e6;
+  border-top-color: #10b981;
 }
 
 .highlight-card h3 {
@@ -691,7 +693,7 @@ code {
 /* Menu Rate Card */
 .rates-section {
   padding: 2.75rem 0;
-  background: var(--bg-alt);
+  background: linear-gradient(135deg, rgba(232, 243, 255, 0.72), rgba(243, 237, 255, 0.72));
   border-top: 1px solid var(--border);
 }
 
@@ -733,7 +735,7 @@ code {
 /* Flavors */
 .flavors-section {
   padding: 2.75rem 0;
-  background: var(--bg);
+  background: linear-gradient(135deg, rgba(229, 250, 241, 0.7), rgba(235, 245, 255, 0.72));
   border-top: 1px solid var(--border);
 }
 
@@ -744,7 +746,7 @@ code {
 }
 
 .flavor-card {
-  background: var(--bg-alt);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 1.05rem 1.15rem;
@@ -765,7 +767,7 @@ code {
 /* Order Section */
 .order-section {
   padding: 3rem 0;
-  background: var(--bg-alt);
+  background: linear-gradient(135deg, rgba(240, 234, 255, 0.7), rgba(228, 244, 255, 0.74));
   border-top: 1px solid var(--border);
 }
 
@@ -849,7 +851,7 @@ a.contact-chip:hover {
   padding: 1.35rem 0;
   font-size: 0.86rem;
   color: var(--ink-muted);
-  background: var(--bg);
+  background: linear-gradient(90deg, #e5f1ff, #f0ebff, #e2faf0);
 }
 
 .footer-inner {

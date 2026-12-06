@@ -31,7 +31,7 @@
       margin: 0;
       font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: #eaf1fa;
+      background: linear-gradient(155deg, #dcecff 0%, #ebe4ff 48%, #daf8eb 100%);
       line-height: 1.42;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
@@ -80,7 +80,7 @@
     .sheet {
       width: 210mm;
       margin: 1.5rem auto;
-      background: var(--bg);
+      background: linear-gradient(155deg, #e9f3ff 0%, #f3eeff 48%, #e6fbf1 100%);
       padding: 12mm;
       border-top: 5px solid var(--accent);
       box-shadow: 0 12px 35px rgba(25, 130, 230, 0.16);
@@ -174,8 +174,8 @@
     }
 
     .pdf-hl {
-      background: #eff6ff;
-      border-left: 3px solid #1982e6;
+      background: #ecfdf5;
+      border-left: 3px solid #10b981;
       border-radius: 2mm;
       padding: 2mm 2.8mm;
       font-size: 7.9pt;
@@ -183,13 +183,13 @@
 
     .pdf-hl:nth-child(2),
     .pdf-hl:nth-child(3) {
-      border-left-color: #10b981;
-      background: #ecfdf5;
+      border-left-color: #1982e6;
+      background: #eff6ff;
     }
 
     .pdf-hl:nth-child(4) {
-      border-left-color: #1982e6;
-      background: #eff6ff;
+      border-left-color: #10b981;
+      background: #ecfdf5;
     }
 
     .pdf-hl strong {
@@ -397,8 +397,13 @@
     }
 
     @media print {
+      html {
+        background: linear-gradient(155deg, #e7f2ff 0%, #f1ecff 48%, #e4fbf2 100%) !important;
+        min-height: 100%;
+      }
+
       body {
-        background: #fff;
+        background: transparent !important;
       }
 
       .toolbar {
@@ -409,6 +414,8 @@
         width: auto;
         margin: 0;
         padding: 0;
+        background: transparent;
+        border-top: 0;
         box-shadow: none;
       }
     }
@@ -457,7 +464,7 @@
     </section>
   </main>
 
-  <script src="data/catalog.js?v=15"></script>
+  <script src="data/catalog.js?v=17"></script>
   <script>
     (function () {
       const data = window.BAKERY_CATALOG;

@@ -89,8 +89,7 @@ window.BAKERY_CATALOG = {
       featured: true,
       description: "Kota's first and bestselling Rasmalai cake—freshly baked sponge infused with rasmalai, rich cream, Peshawari pistachios & nuts.",
       prices: [
-        { weight: "500 g", price: 500 },
-        { weight: "1 kg", price: 1000 }
+        { weight: "500 g", price: 500 }
       ],
       flavors: ["Signature Rasmalai", "Peshawari Pista & Nuts"]
     },
@@ -102,8 +101,7 @@ window.BAKERY_CATALOG = {
       eggless: true,
       description: "Generously topped 1 kg Rasmalai cake loaded with juicy rasmalai pieces and roasted nuts for family celebrations.",
       prices: [
-        { weight: "1 kg", price: 1000 },
-        { weight: "500 g", price: 500 }
+        { weight: "1 kg", price: 1000 }
       ],
       flavors: ["Signature Rasmalai"]
     },
