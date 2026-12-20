@@ -22,42 +22,241 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Bakery",
-      "name": "Anu's Cake Creations",
-      "description": "Happiness Starts Here. 100% homemade & eggless cakes from a hygienic Jain kitchen in Kota.",
-      "url": "https://anucakecreations.in/",
-      "image": "https://anucakecreations.in/images/brand/logo.jpg?v=21",
-      "logo": "https://anucakecreations.in/images/brand/logo.jpg?v=21",
-      "telephone": "+91-89498-40573",
-      "priceRange": "₹₹",
-      "servesCuisine": "Eggless Bakery, Custom Cakes, Brownies",
-      "areaServed": {
-        "@type": "City",
-        "name": "Kota",
-        "addressRegion": "RJ",
-        "addressCountry": "IN"
-      },
-      "address": [
+      "@graph": [
         {
-          "@type": "PostalAddress",
-          "streetAddress": "Shop No. 21, Rajeev Gandhi Nagar, Near Allen Safalya",
-          "addressLocality": "Kota",
-          "addressRegion": "Rajasthan",
-          "addressCountry": "IN"
+          "@type": ["Bakery", "LocalBusiness"],
+          "@id": "https://anucakecreations.in/#bakery",
+          "name": "Anu's Cake Creations",
+          "description": "Happiness Starts Here. 100% homemade & eggless cakes from a hygienic Jain kitchen in Kota—freshly baked to order, never frozen.",
+          "url": "https://anucakecreations.in/",
+          "image": "https://anucakecreations.in/images/brand/logo.jpg?v=21",
+          "logo": "https://anucakecreations.in/images/brand/logo.jpg?v=21",
+          "telephone": "+91-89498-40573",
+          "priceRange": "₹50 - ₹1,000+",
+          "servesCuisine": "Eggless Bakery, Custom Cakes, Brownies",
+          "founder": {
+            "@type": "Person",
+            "name": "Anu Jain"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Kota",
+            "addressRegion": "RJ",
+            "addressCountry": "IN"
+          },
+          "address": [
+            {
+              "@type": "PostalAddress",
+              "streetAddress": "Shop No. 21, Rajeev Gandhi Nagar, Near Allen Safalya",
+              "addressLocality": "Kota",
+              "addressRegion": "Rajasthan",
+              "addressCountry": "IN"
+            },
+            {
+              "@type": "PostalAddress",
+              "streetAddress": "New Dhanmandi, Near Aerodrum Circle",
+              "addressLocality": "Kota",
+              "addressRegion": "Rajasthan",
+              "addressCountry": "IN"
+            }
+          ],
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+91-89498-40573",
+              "contactType": "customer service",
+              "areaServed": "IN",
+              "availableLanguage": ["English", "Hindi"]
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+91-94130-35242",
+              "contactType": "sales",
+              "areaServed": "IN",
+              "availableLanguage": ["English", "Hindi"]
+            }
+          ],
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.7",
+            "bestRating": "5",
+            "ratingCount": "8700"
+          },
+          "hasMenu": {
+            "@id": "https://anucakecreations.in/#menu"
+          },
+          "sameAs": [
+            "https://www.instagram.com/anuscakecreations/",
+            "https://zomato.onelink.me/xqzv/lkgwc6fb",
+            "https://www.swiggy.com/menu/155140?source=sharing",
+            "https://g.co/kgs/sztr6t"
+          ]
         },
         {
-          "@type": "PostalAddress",
-          "streetAddress": "New Dhanmandi, Near Aerodrum Circle",
-          "addressLocality": "Kota",
-          "addressRegion": "Rajasthan",
-          "addressCountry": "IN"
+          "@type": "WebSite",
+          "@id": "https://anucakecreations.in/#website",
+          "url": "https://anucakecreations.in/",
+          "name": "Anu's Cake Creations",
+          "inLanguage": "en-IN",
+          "publisher": {
+            "@id": "https://anucakecreations.in/#bakery"
+          }
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://anucakecreations.in/#webpage",
+          "url": "https://anucakecreations.in/",
+          "name": "Anu's Cake Creations — 100% Eggless Custom Cake Catalog | Kota",
+          "description": "100% homemade & eggless cakes from a hygienic Jain kitchen in Kota. Browse designs, view prices, and order directly on WhatsApp.",
+          "isPartOf": {
+            "@id": "https://anucakecreations.in/#website"
+          },
+          "about": {
+            "@id": "https://anucakecreations.in/#bakery"
+          },
+          "mainEntity": {
+            "@id": "https://anucakecreations.in/#featured-cakes"
+          }
+        },
+        {
+          "@type": "Menu",
+          "@id": "https://anucakecreations.in/#menu",
+          "name": "Anu's Cake Creations — Main Menu & Rate Card",
+          "url": "https://anucakecreations.in/#rate-card",
+          "inLanguage": "en-IN",
+          "hasMenuSection": [
+            {
+              "@type": "MenuSection",
+              "name": "Classic & Signature 100% Eggless Cakes",
+              "hasMenuItem": [
+                {
+                  "@type": "MenuItem",
+                  "name": "Rasmalai Cake (King of Cakes)",
+                  "description": "Kota's first signature Rasmalai cake infused with rasmalai, cream & Peshawari pistachios (500 g).",
+                  "offers": { "@type": "Offer", "price": "500", "priceCurrency": "INR" }
+                },
+                {
+                  "@type": "MenuItem",
+                  "name": "Black Forest / Pineapple / Butterscotch",
+                  "description": "Classic 1 Pound (400 g) eggless cream cakes.",
+                  "offers": { "@type": "Offer", "price": "300", "priceCurrency": "INR" }
+                },
+                {
+                  "@type": "MenuItem",
+                  "name": "Chocolate Truffle",
+                  "description": "Smooth dark chocolate truffle cake, 1 Pound (400 g).",
+                  "offers": { "@type": "Offer", "price": "450", "priceCurrency": "INR" }
+                },
+                {
+                  "@type": "MenuItem",
+                  "name": "KitKat Ferrero Overload",
+                  "description": "Chocolate drip cake crowned with Ferrero Rocher & KitKat (500 g).",
+                  "offers": { "@type": "Offer", "price": "700", "priceCurrency": "INR" }
+                }
+              ]
+            },
+            {
+              "@type": "MenuSection",
+              "name": "Brownies & Choco Lava",
+              "hasMenuItem": [
+                {
+                  "@type": "MenuItem",
+                  "name": "Brownie (Per Piece)",
+                  "offers": { "@type": "Offer", "price": "50", "priceCurrency": "INR" }
+                },
+                {
+                  "@type": "MenuItem",
+                  "name": "Brownie Dry Fruit (Per Piece)",
+                  "offers": { "@type": "Offer", "price": "70", "priceCurrency": "INR" }
+                },
+                {
+                  "@type": "MenuItem",
+                  "name": "Chocolava (Per Piece)",
+                  "offers": { "@type": "Offer", "price": "50", "priceCurrency": "INR" }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://anucakecreations.in/#featured-cakes",
+          "name": "Signature Eggless Cakes & Treats in Kota",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "Product",
+                "name": "Rasmalai Cake (King of Cakes)",
+                "image": "https://anucakecreations.in/images/cakes/rasmalai-500g.jpg",
+                "description": "Kota's first and bestselling 100% eggless Rasmalai cake with Peshawari pistachios & nuts.",
+                "brand": { "@id": "https://anucakecreations.in/#bakery" },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "500",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://anucakecreations.in/#catalog"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "Product",
+                "name": "Chocolate Truffle Cake",
+                "image": "https://anucakecreations.in/images/cakes/chocolate-truffle.jpg",
+                "description": "Smooth, glossy dark chocolate truffle glaze cake (100% eggless).",
+                "brand": { "@id": "https://anucakecreations.in/#bakery" },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "450",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://anucakecreations.in/#catalog"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "Product",
+                "name": "Brownie",
+                "image": "https://anucakecreations.in/images/cakes/Brownie.jpeg",
+                "description": "Freshly baked eggless chocolate fudge brownie hand-piped with cream ribbon garnish.",
+                "brand": { "@id": "https://anucakecreations.in/#bakery" },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "50",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://anucakecreations.in/#catalog"
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "Product",
+                "name": "Chocolava",
+                "image": "https://anucakecreations.in/images/cakes/ChocoLava.jpeg",
+                "description": "Warm, gooey eggless chocolava cup with a rich molten dark-chocolate center.",
+                "brand": { "@id": "https://anucakecreations.in/#bakery" },
+                "offers": {
+                  "@type": "Offer",
+                  "price": "50",
+                  "priceCurrency": "INR",
+                  "availability": "https://schema.org/InStock",
+                  "url": "https://anucakecreations.in/#catalog"
+                }
+              }
+            }
+          ]
         }
-      ],
-      "sameAs": [
-        "https://www.instagram.com/anuscakecreations/",
-        "https://zomato.onelink.me/xqzv/lkgwc6fb",
-        "https://www.swiggy.com/menu/155140?source=sharing",
-        "https://g.co/kgs/sztr6t"
       ]
     }
   </script>
