@@ -454,7 +454,13 @@
     }
   }
 
+  function hideLightboxUI() {
+    lightboxEl.hidden = true;
+    document.body.style.overflow = "";
+  }
+
   function openLightbox(cake) {
+    const wasHidden = lightboxEl.hidden;
     currentLightboxCake = cake;
     lightboxMediaEl.innerHTML = cake.image
       ? `<img src="${cake.image}" alt="${cake.name}" />`
@@ -469,12 +475,29 @@
 
     lightboxEl.hidden = false;
     document.body.style.overflow = "hidden";
+
+    if (wasHidden && window.history && typeof window.history.pushState === "function") {
+      window.history.pushState({ lightboxOpen: true }, "", "#order");
+    }
   }
 
   function closeLightbox() {
-    lightboxEl.hidden = true;
-    document.body.style.overflow = "";
+    if (lightboxEl.hidden) return;
+    hideLightboxUI();
+    if (window.history && window.history.state && window.history.state.lightboxOpen) {
+      window.history.back();
+    }
   }
+
+  if (window.location.hash === "#order" && window.history && typeof window.history.replaceState === "function") {
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+
+  window.addEventListener("popstate", () => {
+    if (!lightboxEl.hidden) {
+      hideLightboxUI();
+    }
+  });
 
   [orderWeightEl, orderFlavorEl, orderDateEl].forEach((el) => {
     if (el) el.addEventListener("change", updateLightboxWhatsAppLink);
