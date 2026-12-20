@@ -939,6 +939,88 @@ a.contact-chip:hover {
   font-size: 0.92rem;
 }
 
+/* Lightbox Smart Order Builder */
+.lightbox-order-box {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem;
+}
+
+.order-box-head {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent-dark);
+  margin-bottom: 0.55rem;
+}
+
+.order-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.order-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+.order-field-full {
+  grid-column: 1 / -1;
+}
+
+.order-field span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.order-field input,
+.order-field select {
+  width: 100%;
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.42rem 0.55rem;
+  outline: none;
+}
+
+.order-field input:focus,
+.order-field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(200, 30, 50, 0.12);
+}
+
+/* Floating WhatsApp CTA */
+.floating-wa {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #20bd5a, #128c7e);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 26px rgba(18, 140, 126, 0.34);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.floating-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(18, 140, 126, 0.42);
+}
+
 @media (max-width: 860px) {
   .hero-inner,
   .order-card,
@@ -952,5 +1034,22 @@ a.contact-chip:hover {
 
   .search-box {
     width: 100%;
+  }
+
+  .site-footer {
+    padding-bottom: 4.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .order-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-wa {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.68rem 0.95rem;
+    font-size: 0.84rem;
   }
 }
