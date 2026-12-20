@@ -968,6 +968,10 @@ a.contact-chip:hover {
   gap: 0.22rem;
 }
 
+.order-field[hidden] {
+  display: none;
+}
+
 .order-field-full {
   grid-column: 1 / -1;
 }

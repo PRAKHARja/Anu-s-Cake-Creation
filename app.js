@@ -44,6 +44,8 @@
   const orderMessageEl = document.getElementById("order-message");
   const orderDateEl = document.getElementById("order-date");
   const orderOutletEl = document.getElementById("order-outlet");
+  const orderAddressWrapEl = document.getElementById("order-address-wrap");
+  const orderAddressEl = document.getElementById("order-address");
   let currentLightboxCake = null;
 
   function buildWhatsAppUrl(cake, details) {
@@ -64,6 +66,7 @@
       if (details.message) lines.push(`• Message on Cake: ${details.message}`);
       if (details.date) lines.push(`• Date Needed: ${details.date}`);
       if (details.outlet) lines.push(`• Mode: ${details.outlet}`);
+      if (details.address) lines.push(`• Delivery Address: ${details.address}`);
       text = lines.join("\n");
     }
     return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(text)}`;
@@ -300,22 +303,18 @@
         .map((f) => `<span class="flavor-tag">${f}</span>`)
         .join("");
 
-      const waUrl = buildWhatsAppUrl(cake);
-      const orderBtnHtml = waUrl
-        ? `<a class="btn btn-primary btn-sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">Order on WhatsApp</a>`
-        : `<a class="btn btn-primary btn-sm" href="#order-info">Order Inquiry</a>`;
-
       body.innerHTML = `
         <h3 class="cake-title">${cake.name}</h3>
         ${cake.description ? `<p class="cake-desc">${cake.description}</p>` : ""}
         <div class="price-list">${pricesHtml}</div>
         ${flavorsHtml ? `<div class="flavor-tags">${flavorsHtml}</div>` : ""}
         <div class="cake-actions">
-          ${orderBtnHtml}
+          <button type="button" class="btn btn-primary btn-sm card-order-btn">Order on WhatsApp</button>
           <button type="button" class="btn btn-secondary btn-sm view-btn">Details</button>
         </div>
       `;
 
+      body.querySelector(".card-order-btn").addEventListener("click", () => openLightbox(cake));
       body.querySelector(".view-btn").addEventListener("click", () => openLightbox(cake));
 
       card.appendChild(media);
@@ -358,6 +357,12 @@
     });
   }
 
+  function syncDeliveryAddressVisibility() {
+    if (!orderAddressWrapEl || !orderOutletEl) return;
+    const isDelivery = orderOutletEl.value === "Local Delivery (Kota)";
+    orderAddressWrapEl.hidden = !isDelivery;
+  }
+
   function populateOrderForm(cake) {
     const weightOptions = [];
     if (cake.prices && cake.prices.length) {
@@ -367,6 +372,9 @@
       if (cake.prices.some((p) => /piece/i.test(p.weight))) {
         weightOptions.push("Box of 4 Pieces", "Box of 6 Pieces", "Custom Quantity");
       } else {
+        if (!weightOptions.some((opt) => /\b1\s*kg\b/i.test(opt))) {
+          weightOptions.push("1 kg");
+        }
         weightOptions.push("Custom Weight / Multi-Tier");
       }
     } else if (/bouquet/i.test(cake.category || "")) {
@@ -410,6 +418,8 @@
     const outletOptions = (bakery.addresses || []).map((addr) => `Pickup — ${addr}`);
     outletOptions.push("Local Delivery (Kota)");
     setSelectOptions(orderOutletEl, outletOptions);
+    if (orderAddressEl) orderAddressEl.value = "";
+    syncDeliveryAddressVisibility();
 
     if (orderMessageEl) orderMessageEl.value = "";
     if (orderDateEl) {
@@ -424,12 +434,14 @@
 
   function updateLightboxWhatsAppLink() {
     if (!currentLightboxCake) return;
+    const isDelivery = orderAddressWrapEl && !orderAddressWrapEl.hidden;
     const details = {
       weight: orderWeightEl ? orderWeightEl.value : "",
       flavor: orderFlavorWrapEl && !orderFlavorWrapEl.hidden && orderFlavorEl ? orderFlavorEl.value : "",
       message: orderMessageEl ? orderMessageEl.value.trim() : "",
       date: orderDateEl ? orderDateEl.value : "",
-      outlet: orderOutletEl ? orderOutletEl.value : ""
+      outlet: orderOutletEl ? orderOutletEl.value : "",
+      address: isDelivery && orderAddressEl ? orderAddressEl.value.trim() : ""
     };
     const waUrl = buildWhatsAppUrl(currentLightboxCake, details);
     lightboxActionEl.innerHTML = waUrl
@@ -464,11 +476,20 @@
     document.body.style.overflow = "";
   }
 
-  [orderWeightEl, orderFlavorEl, orderOutletEl, orderDateEl].forEach((el) => {
+  [orderWeightEl, orderFlavorEl, orderDateEl].forEach((el) => {
     if (el) el.addEventListener("change", updateLightboxWhatsAppLink);
   });
+  if (orderOutletEl) {
+    orderOutletEl.addEventListener("change", () => {
+      syncDeliveryAddressVisibility();
+      updateLightboxWhatsAppLink();
+    });
+  }
   if (orderMessageEl) {
     orderMessageEl.addEventListener("input", updateLightboxWhatsAppLink);
+  }
+  if (orderAddressEl) {
+    orderAddressEl.addEventListener("input", updateLightboxWhatsAppLink);
   }
 
   searchInputEl.addEventListener("input", (e) => {
