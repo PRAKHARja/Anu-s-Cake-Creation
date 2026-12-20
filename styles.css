@@ -400,15 +400,6 @@ code {
   box-shadow: var(--shadow-sm);
 }
 
-.highlight-card:nth-child(2),
-.highlight-card:nth-child(3) {
-  border-top-color: #c81e32;
-}
-
-.highlight-card:nth-child(4) {
-  border-top-color: #10b981;
-}
-
 .highlight-card h3 {
   font-family: var(--font-display);
   font-size: 1.06rem;
