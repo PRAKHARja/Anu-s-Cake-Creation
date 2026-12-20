@@ -716,12 +716,14 @@ code {
   color: var(--ink-muted);
 }
 
-.rate-price {
-  font-family: var(--font-display);
+.rate-item .rate-price {
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-weight: 700;
-  font-size: 1.12rem;
+  font-size: 1.02rem;
   color: var(--accent);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Flavors */
